@@ -29,6 +29,8 @@ import {
 import zhCN from 'antd/locale/zh_CN';
 import React from 'react';
 
+import { extractSystemStyles, resolvePaletteValue, withSx } from './system';
+
 export { ConfigProvider, Empty, Space, Spin, Tag, zhCN };
 
 export type Color = Record<string, string>;
@@ -62,6 +64,10 @@ const defaultTheme: Theme = {
     info: { main: '#1677ff', contrastText: '#fff' },
     success: { main: '#52c41a', contrastText: '#fff' },
     text: { primary: 'rgba(0,0,0,.88)', secondary: 'rgba(0,0,0,.65)' },
+    grey: { 100: '#f5f5f5', 300: '#dcdcdc', 400: '#d9d9d9', 500: '#8c8c8c' },
+    greyShadeColor: '#595959',
+    lightSilverShade: '#d9d9d9',
+    sapphireColor: '#1b5c91',
     background: { paper: '#fff', default: '#f5f5f5' },
     divider: 'rgba(5,5,5,.06)',
     action: { hover: 'rgba(0,0,0,.03)' },
@@ -132,15 +138,24 @@ function omitSx(props: AnyProps) {
   return rest as any;
 }
 
-export const Box = React.forwardRef<HTMLDivElement, AnyProps>(
+const BoxBase = React.forwardRef<HTMLDivElement, AnyProps>(
   ({ component = 'div', ...props }, ref) => {
     const Component = component as any;
     return <Component ref={ref} {...omitSx(props)} />;
   }
 );
+BoxBase.displayName = 'BoxBase';
+const StyledBox = withSx(BoxBase);
+
+export const Box = React.forwardRef<HTMLDivElement, AnyProps>((props, ref) => {
+  const theme = useTheme();
+  const { sx, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return <StyledBox ref={ref} sx={[style, sx]} {...rest} />;
+});
 Box.displayName = 'Box';
 
-export function Container({ maxWidth, sx: _sx, component = 'main', ...props }: AnyProps) {
+const ContainerBase = ({ maxWidth, component = 'main', ...props }: AnyProps) => {
   const Component = component as any;
   return (
     <Component
@@ -148,8 +163,15 @@ export function Container({ maxWidth, sx: _sx, component = 'main', ...props }: A
       {...omitSx(props as any)}
     />
   );
-}
+};
+const StyledContainer = withSx(ContainerBase);
 
+export function Container(props: AnyProps) {
+  const theme = useTheme();
+  const { sx, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return <StyledContainer sx={[style, sx]} {...rest} />;
+}
 export const CssBaseline = () => (
   <style>
     {
@@ -158,71 +180,78 @@ export const CssBaseline = () => (
   </style>
 );
 
-export function Grid({
+const GridBase = ({
   container = false,
   item: _item,
-  size,
   spacing = 0,
   direction,
   justifyContent,
   alignItems,
-  xs,
-  sm,
-  md,
-  lg,
-  xl,
   sx: _sx,
+  style,
   ...props
-}: AnyProps) {
-  const responsive = size || { xs, sm, md, lg, xl };
-  const media = container
-    ? {}
-    : {
-        flex: '0 0 100%',
-        maxWidth: '100%',
-        ...(responsive?.sm
-          ? {
-              '@media (min-width: 600px)': {
-                flex: `0 0 ${(responsive.sm / 12) * 100}%`,
-                maxWidth: `${(responsive.sm / 12) * 100}%`,
-              },
-            }
-          : {}),
-        ...(responsive?.md
-          ? {
-              '@media (min-width: 900px)': {
-                flex: `0 0 ${(responsive.md / 12) * 100}%`,
-                maxWidth: `${(responsive.md / 12) * 100}%`,
-              },
-            }
-          : {}),
-        ...(responsive?.lg
-          ? {
-              '@media (min-width: 1200px)': {
-                flex: `0 0 ${(responsive.lg / 12) * 100}%`,
-                maxWidth: `${(responsive.lg / 12) * 100}%`,
-              },
-            }
-          : {}),
-      };
+}: AnyProps) => {
+  const spacingValue = Number(spacing) * 8;
   return (
     <div
       style={{
+        ...(container ? { '--nebraska-grid-gap-half': `${spacingValue / 2}px` } : {}),
         display: container ? 'flex' : undefined,
         flexWrap: container ? 'wrap' : undefined,
         flexDirection: container ? direction || 'row' : undefined,
         justifyContent: container ? justifyContent : undefined,
         alignItems: container ? alignItems : undefined,
-        gap: container ? Number(spacing) * 8 : undefined,
+        gap: container ? spacingValue : undefined,
         width: container ? '100%' : undefined,
-        ...media,
+        minWidth: 0,
+        ...(style as React.CSSProperties),
       }}
-      {...omitSx(props as any)}
+      {...props}
     />
   );
+};
+const StyledGrid = withSx(GridBase);
+
+function gridSx(size: any, xs: any, sm: any, md: any, lg: any, xl: any) {
+  const responsive = size || { xs, sm, md, lg, xl };
+  const css: Record<string, any> = {};
+
+  const setBreakpoint = (value: any, query: string) => {
+    if (value === undefined || value === null || value === false) return;
+    const width = `calc(${(Number(value) / 12) * 100}% - var(--nebraska-grid-gap-half, 0px))`;
+    css.flexBasis = width;
+    css.maxWidth = width;
+    css[`@media (${query})`] = {
+      flexBasis: width,
+      maxWidth: width,
+    };
+  };
+
+  if (typeof responsive === 'number' || typeof responsive === 'string') {
+    setBreakpoint(responsive, 'min-width: 0px');
+  } else if (responsive) {
+    setBreakpoint(responsive.xs, 'min-width: 0px');
+    setBreakpoint(responsive.sm, 'min-width: 600px');
+    setBreakpoint(responsive.md, 'min-width: 900px');
+    setBreakpoint(responsive.lg, 'min-width: 1200px');
+    setBreakpoint(responsive.xl, 'min-width: 1536px');
+  }
+
+  if (xs !== undefined) setBreakpoint(xs, 'min-width: 0px');
+  if (sm !== undefined) setBreakpoint(sm, 'min-width: 600px');
+  if (md !== undefined) setBreakpoint(md, 'min-width: 900px');
+  if (lg !== undefined) setBreakpoint(lg, 'min-width: 1200px');
+  if (xl !== undefined) setBreakpoint(xl, 'min-width: 1536px');
+  return css;
 }
 
-export function Typography({
+export function Grid(props: AnyProps) {
+  const theme = useTheme();
+  const { sx, size, xs, sm, md, lg, xl, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return <StyledGrid sx={[gridSx(size, xs, sm, md, lg, xl), style, sx]} {...rest} />;
+}
+const TypographyBase = ({
   variant = 'body1',
   component,
   color,
@@ -231,29 +260,31 @@ export function Typography({
   underline,
   align,
   sx: _sx,
+  style,
+  theme,
   ...props
-}: AnyProps) {
-  const mapping: Record<string, { level?: number; kind: 'text' | 'title' | 'paragraph' }> = {
-    h1: { level: 1, kind: 'title' },
-    h2: { level: 2, kind: 'title' },
-    h3: { level: 3, kind: 'title' },
-    h4: { level: 4, kind: 'title' },
-    h5: { level: 5, kind: 'title' },
-    h6: { level: 5, kind: 'title' },
-    subtitle1: { kind: 'text' },
-    subtitle2: { kind: 'text' },
-    body1: { kind: 'text' },
-    body2: { kind: 'text' },
-    caption: { kind: 'text' },
-    overline: { kind: 'text' },
-    button: { kind: 'text' },
-  };
-  const config = mapping[variant] || { kind: 'text' as const };
+}: AnyProps) => {
+  const colorValue = resolvePaletteValue(theme || defaultTheme, color);
   const Component = component as any;
-  const common = {
+  const tag = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(variant)
+    ? variant
+    : variant === 'body2' || variant === 'caption'
+      ? 'p'
+      : undefined;
+  const common: Record<string, any> = {
     style: {
-      color,
-      fontSize: variant === 'caption' || variant === 'overline' ? 12 : undefined,
+      color: colorValue,
+      margin: 0,
+      fontSize:
+        variant === 'caption' || variant === 'overline'
+          ? 12
+          : variant === 'subtitle1'
+            ? 15
+            : variant === 'subtitle2'
+              ? 13
+              : variant === 'body2'
+                ? 14
+                : undefined,
       fontWeight: variant === 'subtitle2' || variant === 'button' ? 500 : undefined,
       marginBottom: gutterBottom ? '.35em' : undefined,
       whiteSpace: noWrap ? 'nowrap' : undefined,
@@ -261,37 +292,106 @@ export function Typography({
       textOverflow: noWrap ? 'ellipsis' : undefined,
       textAlign: align,
       textDecoration: underline === 'always' ? 'underline' : undefined,
-      display: 'inline-block',
+      display: tag || Component ? 'block' : 'inline-block',
+      ...(style as React.CSSProperties),
     },
+    ...props,
   };
-  if (Component) return <Component {...common} {...omitSx(props as any)} />;
-  if (config.kind === 'title')
-    return <AntTypography.Title level={config.level} {...common} {...omitSx(props as any)} />;
-  return <AntTypography.Text {...common} {...omitSx(props as any)} />;
-}
+  if (Component) return <Component {...common} />;
+  if (tag) return React.createElement(tag, common);
+  return <AntTypography.Text {...common} />;
+};
+const StyledTypography = withSx(TypographyBase);
 
-export const Paper = ({ elevation: _elevation, sx: _sx, ...props }: AnyProps) => (
+export function Typography(props: AnyProps) {
+  const theme = useTheme();
+  const { sx, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return <StyledTypography sx={[style, sx]} {...rest} />;
+}
+const StyledPaper = withSx(({ elevation: _elevation, ...props }: AnyProps) => (
   <Card
     variant="borderless"
     style={{ boxShadow: '0 1px 2px rgba(0,0,0,.06)' }}
     {...omitSx(props as any)}
   />
-);
-export const CardContent = ({ children, ...props }: AnyProps) => (
+));
+
+export function Paper(props: AnyProps) {
+  const theme = useTheme();
+  const { sx, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return <StyledPaper sx={[style, sx]} {...rest} />;
+}
+
+const CardContentBase = ({ children, ...props }: AnyProps) => (
   <div {...omitSx(props as any)}>{children}</div>
 );
-export const CardHeader = ({ title, action, sx: _sx, ...props }: AnyProps) => (
+const StyledCardContent = withSx(CardContentBase);
+export function CardContent(props: AnyProps) {
+  const theme = useTheme();
+  const { sx, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return (
+    <StyledCardContent sx={[style, sx]} {...rest}>
+      {rest.children}
+    </StyledCardContent>
+  );
+}
+
+const CardHeaderBase = ({ title, action, sx: _sx, style, ...props }: AnyProps) => (
   <div
-    style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: 16 }}
-    {...omitSx(props as any)}
+    style={{
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: 16,
+      ...(style as React.CSSProperties),
+    }}
+    {...props}
   >
     {typeof title === 'string' ? <Typography variant="h6">{title}</Typography> : title}
     {action}
   </div>
 );
-
-export function Link({ underline: _underline, color: _color, sx: _sx, ...props }: AnyProps) {
-  return <AntTypography.Link {...omitSx(props as any)} />;
+const StyledCardHeader = withSx(CardHeaderBase);
+export function CardHeader(props: AnyProps) {
+  const theme = useTheme();
+  const { sx, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return <StyledCardHeader sx={[style, sx]} {...rest} />;
+}
+export function Link({
+  component,
+  href,
+  underline: _underline,
+  color: _color,
+  sx: _sx,
+  children,
+  ...props
+}: AnyProps) {
+  const theme = useTheme();
+  const { style, rest } = extractSystemStyles({ theme, ...props });
+  const Component = component as any;
+  if (Component) {
+    return (
+      <Component style={style} {...rest}>
+        {children}
+      </Component>
+    );
+  }
+  if (href) {
+    return (
+      <a href={href} style={style} {...rest}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <AntTypography.Link style={style} {...rest}>
+      {children}
+    </AntTypography.Link>
+  );
 }
 
 export function Button({
@@ -301,20 +401,48 @@ export function Button({
   endIcon,
   fullWidth: _fullWidth,
   sx: _sx,
+  children,
+  type,
   ...props
 }: AnyProps) {
-  const type = variant === 'outlined' ? 'default' : variant === 'text' ? 'text' : 'primary';
+  const antdType = variant === 'outlined' ? 'default' : variant === 'text' ? 'text' : 'primary';
   const danger = color === 'error' || props.className?.includes('error');
+  const htmlType = type === 'submit' || type === 'reset' || type === 'button' ? type : undefined;
   return (
-    <AntButton type={type} danger={danger} icon={startIcon} {...omitSx(props as any)}>
-      {props.children}
+    <AntButton type={antdType} danger={danger} icon={startIcon} htmlType={htmlType} {...props}>
+      {children}
       {endIcon}
     </AntButton>
   );
 }
 
-export function IconButton({ sx: _sx, ...props }: AnyProps) {
-  return <AntButton type="text" shape="circle" {...omitSx(props as any)} />;
+export function IconButton({ sx: _sx, color, edge: _edge, ...props }: AnyProps) {
+  const antdColors = [
+    'blue',
+    'cyan',
+    'gold',
+    'green',
+    'lime',
+    'magenta',
+    'orange',
+    'pink',
+    'purple',
+    'red',
+    'yellow',
+    'default',
+    'primary',
+    'volcano',
+    'geekblue',
+    'danger',
+  ] as const;
+  return (
+    <AntButton
+      type="text"
+      shape="circle"
+      color={antdColors.find(antdColor => antdColor === color) || 'default'}
+      {...props}
+    />
+  );
 }
 
 export function Dialog({
@@ -329,29 +457,68 @@ export function Dialog({
     <Drawer
       open={Boolean(open)}
       onClose={onClose}
-      width={maxWidth === 'sm' ? 640 : maxWidth === 'lg' ? 960 : 720}
-      destroyOnClose
+      size={maxWidth === 'sm' ? 640 : maxWidth === 'lg' ? 960 : 720}
+      destroyOnHidden
       footer={null}
-      {...omitSx(props as any)}
+      {...props}
     />
   );
 }
-export const DialogTitle = ({ sx: _sx, ...props }: AnyProps) => (
-  <div style={{ fontWeight: 600, fontSize: 18, padding: 16 }} {...omitSx(props as any)} />
-);
-export const DialogContent = ({ sx: _sx, ...props }: AnyProps) => (
-  <div style={{ padding: '0 16px' }} {...omitSx(props as any)} />
-);
-export const DialogActions = ({ sx: _sx, ...props }: AnyProps) => (
+const DialogTitleBase = ({ sx: _sx, style, ...props }: AnyProps) => (
   <div
-    style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, padding: 16 }}
-    {...omitSx(props as any)}
+    style={{ fontWeight: 600, fontSize: 18, padding: 16, ...(style as React.CSSProperties) }}
+    {...props}
   />
 );
-export const DialogContentText = ({ sx: _sx, ...props }: AnyProps) => (
-  <Typography variant="body2" color="rgba(0,0,0,.65)" {...omitSx(props as any)} />
-);
+const StyledDialogTitle = withSx(DialogTitleBase);
+export function DialogTitle(props: AnyProps) {
+  const theme = useTheme();
+  const { sx, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return <StyledDialogTitle sx={[style, sx]} {...rest} />;
+}
 
+const DialogContentBase = ({ sx: _sx, style, ...props }: AnyProps) => (
+  <div style={{ padding: '0 16px', ...(style as React.CSSProperties) }} {...props} />
+);
+const StyledDialogContent = withSx(DialogContentBase);
+export function DialogContent(props: AnyProps) {
+  const theme = useTheme();
+  const { sx, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return <StyledDialogContent sx={[style, sx]} {...rest} />;
+}
+
+const DialogActionsBase = ({ sx: _sx, style, ...props }: AnyProps) => (
+  <div
+    style={{
+      display: 'flex',
+      justifyContent: 'flex-end',
+      gap: 8,
+      padding: 16,
+      ...(style as React.CSSProperties),
+    }}
+    {...props}
+  />
+);
+const StyledDialogActions = withSx(DialogActionsBase);
+export function DialogActions(props: AnyProps) {
+  const theme = useTheme();
+  const { sx, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return <StyledDialogActions sx={[style, sx]} {...rest} />;
+}
+
+const DialogContentTextBase = ({ sx: _sx, style, color, ...props }: AnyProps) => (
+  <Typography variant="body2" color={color} style={style} {...props} />
+);
+const StyledDialogContentText = withSx(DialogContentTextBase);
+export function DialogContentText(props: AnyProps) {
+  const theme = useTheme();
+  const { sx, ...withoutSx } = props;
+  const { style, rest } = extractSystemStyles({ theme, ...withoutSx });
+  return <StyledDialogContentText sx={[style, sx]} {...rest} />;
+}
 export function TextField({
   label,
   error,
@@ -365,23 +532,31 @@ export function TextField({
   InputProps,
   inputProps,
   SelectProps,
+  InputLabelProps: _InputLabelProps,
+  slotProps: _slotProps,
+  inputRef: _inputRef,
+  displayEmpty: _displayEmpty,
+  renderValue: _renderValue,
+  shrink: _shrink,
   sx: _sx,
   onChange,
   children,
   ...props
 }: AnyProps) {
+  const fallbackId = React.useId();
+  const inputId = props.id || fallbackId;
   if (select) {
     return (
       <AntSelect
+        id={inputId}
         style={{ width: fullWidth ? '100%' : undefined, minWidth: 160 }}
         status={error ? 'error' : undefined}
         placeholder={typeof label === 'string' ? label : undefined}
+        options={optionsFromChildren(children)}
         onChange={(value: any) => (onChange as any)?.({ target: { name: props.name, value } })}
         {...SelectProps}
         {...omitSx(props as any)}
-      >
-        {children}
-      </AntSelect>
+      />
     );
   }
   return (
@@ -393,9 +568,14 @@ export function TextField({
         width: fullWidth ? '100%' : undefined,
       }}
     >
-      {label && <label style={{ color: 'rgba(0,0,0,.65)' }}>{label}</label>}
+      {label && (
+        <label htmlFor={inputId} style={{ color: 'rgba(0,0,0,.65)' }}>
+          {label}
+        </label>
+      )}
       {multiline ? (
         <AntInput.TextArea
+          id={inputId}
           rows={rows || 3}
           status={error ? 'error' : undefined}
           style={InputProps?.style}
@@ -406,6 +586,7 @@ export function TextField({
         />
       ) : (
         <AntInput
+          id={inputId}
           status={error ? 'error' : undefined}
           style={InputProps?.style}
           {...InputProps}
@@ -435,11 +616,12 @@ export const FormHelperText = ({ error, sx: _sx, ...props }: AnyProps) => (
   <small style={{ color: error ? '#ff4d4f' : 'rgba(0,0,0,.45)' }} {...omitSx(props as any)} />
 );
 
-export function Select<T = any>({ value, onChange, sx: _sx, ...props }: AnyProps) {
+export function Select<T = any>({ value, onChange, children, sx: _sx, ...props }: AnyProps) {
   const typedValue = value as T;
   return (
     <AntSelect
       value={typedValue}
+      options={optionsFromChildren(children)}
       style={{ minWidth: 160, ...props.style }}
       onChange={(newValue: any) =>
         (onChange as any)?.({ target: { name: props.name, value: newValue } })
@@ -448,16 +630,137 @@ export function Select<T = any>({ value, onChange, sx: _sx, ...props }: AnyProps
     />
   );
 }
-export const MenuItem = ({ value, children, sx: _sx, ...props }: AnyProps) => (
-  <AntSelect.Option value={value} {...omitSx(props as any)}>
+function optionsFromChildren(children: React.ReactNode) {
+  return React.Children.toArray(children)
+    .filter(React.isValidElement)
+    .map((child: any) => ({
+      value: child.props.value,
+      label: child.props.children,
+      disabled: Boolean(child.props.disabled),
+    }));
+}
+
+export const MenuItem = ({ value: _value, children, sx: _sx, ...props }: AnyProps) => (
+  <button
+    type="button"
+    role="menuitem"
+    style={{
+      display: 'block',
+      width: '100%',
+      padding: '6px 12px',
+      border: 0,
+      background: 'transparent',
+      textAlign: 'left',
+      borderRadius: 4,
+      cursor: 'pointer',
+    }}
+    {...props}
+  >
     {children}
-  </AntSelect.Option>
+  </button>
 );
 
+export function Menu({
+  open,
+  anchorEl,
+  onClose,
+  anchorOrigin,
+  transformOrigin,
+  keepMounted: _keepMounted,
+  sx: _sx,
+  children,
+  ...props
+}: AnyProps) {
+  React.useEffect(() => {
+    if (!open || !onClose) return undefined;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose({} as any, 'escapeKeyDown');
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open, onClose]);
+
+  if (!open || !anchorEl) {
+    if (!_keepMounted) return null;
+    return (
+      <div role="menu" style={{ display: 'none' }} {...props}>
+        {children}
+      </div>
+    );
+  }
+  const rect = anchorEl.getBoundingClientRect?.() || { top: 0, left: 0, right: 0, height: 0 };
+  const alignRight =
+    anchorOrigin?.horizontal === 'right' || transformOrigin?.horizontal === 'right';
+  return (
+    <>
+      <div
+        role="presentation"
+        style={{
+          position: 'fixed',
+          zIndex: 1299,
+          inset: 0,
+          background: 'transparent',
+        }}
+        onMouseDown={() => onClose?.({} as any, 'backdropClick')}
+      />
+      <div
+        role="menu"
+        style={{
+          position: 'fixed',
+          zIndex: 1300,
+          top: rect.top + rect.height + 4,
+          left: alignRight ? 'auto' : rect.left,
+          right: alignRight ? window.innerWidth - rect.right : 'auto',
+          background: '#fff',
+          border: '1px solid #f0f0f0',
+          borderRadius: 6,
+          boxShadow: '0 6px 16px rgba(0,0,0,.08)',
+          padding: 4,
+          minWidth: 160,
+          maxHeight: '70vh',
+          overflow: 'auto',
+        }}
+        {...props}
+      >
+        {children}
+      </div>
+    </>
+  );
+}
+export const Popover = ({
+  open,
+  anchorEl,
+  onClose: _onClose,
+  children,
+  sx: _sx,
+  ...props
+}: AnyProps) => {
+  if (!open || !anchorEl) return null;
+  const rect = anchorEl.getBoundingClientRect?.() || { top: 0, left: 0, height: 0, width: 0 };
+  return (
+    <div
+      style={{
+        position: 'fixed',
+        zIndex: 1000,
+        top: rect.top + rect.height + 4,
+        left: rect.left,
+        background: '#fff',
+        border: '1px solid #f0f0f0',
+        borderRadius: 6,
+        padding: 12,
+      }}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+};
 export function Tooltip({
   title,
   placement,
   arrow: _arrow,
+  anchorOrigin: _anchorOrigin,
+  transformOrigin: _transformOrigin,
   children,
   sx: _sx,
   ...props
@@ -489,7 +792,7 @@ export const Chip = ({ label, color, onDelete, size: _size, sx: _sx, ...props }:
   );
 };
 
-export const Divider = ({ sx: _sx, ...props }: AnyProps) => (
+export const Divider = ({ light: _light, sx: _sx, ...props }: AnyProps) => (
   <AntDivider {...omitSx(props as any)} />
 );
 export const Avatar = ({ sx: _sx, ...props }: AnyProps) => <AntAvatar {...omitSx(props as any)} />;
@@ -511,22 +814,33 @@ export const Skeleton = ({ variant: _variant, width, height, sx: _sx, ...props }
   <AntSkeleton.Input style={{ width, height }} active {...omitSx(props as any)} />
 );
 export const CircularProgress = ({ size, sx: _sx, ...props }: AnyProps) => (
-  <Spin size={size && Number(size) > 28 ? 'large' : 'default'} {...omitSx(props as any)} />
+  <Spin size={size && Number(size) > 28 ? 'large' : 'medium'} {...omitSx(props as any)} />
 );
 
-export function Tabs({ value, onChange, children, sx: _sx, ...props }: AnyProps) {
-  const items = React.Children.map(children, child => {
+export function Tabs({
+  value,
+  onChange,
+  children,
+  indicatorColor: _indicatorColor,
+  textColor: _textColor,
+  scrollButtons: _scrollButtons,
+  sx: _sx,
+  ...props
+}: AnyProps) {
+  const items = React.Children.map(children, (child, index) => {
     if (!React.isValidElement(child)) return undefined;
     const childProps = child.props as any;
     return {
-      key: String(childProps.value),
+      key: String(childProps.value ?? childProps.label ?? index),
       label: childProps.label ?? childProps.icon,
       children: childProps.children,
     };
   });
   return (
     <AntTabs
-      activeKey={String(value)}
+      activeKey={
+        value === false || value === undefined || value === null ? undefined : String(value)
+      }
       items={items}
       onChange={(key: any) => (onChange as any)?.({} as any, key)}
       {...omitSx(props as any)}
@@ -562,61 +876,22 @@ export function Breadcrumbs({ separator, sx: _sx, ...props }: AnyProps) {
   return <Breadcrumb items={items} separator={separator} />;
 }
 
-export function Menu({ open, anchorEl, onClose, sx: _sx, ...props }: AnyProps) {
-  if (!open || !anchorEl) return null;
-  const rect = anchorEl.getBoundingClientRect?.() || { top: 0, left: 0, height: 0 };
-  return (
-    <div
-      style={{
-        position: 'fixed',
-        zIndex: 1000,
-        top: rect.top + rect.height + 4,
-        left: rect.left,
-        background: '#fff',
-        border: '1px solid #f0f0f0',
-        borderRadius: 6,
-        boxShadow: '0 6px 16px rgba(0,0,0,.08)',
-        padding: 4,
-        minWidth: 160,
-      }}
-      onClick={() => onClose?.({} as any, 'backdropClick')}
-      {...omitSx(props as any)}
-    />
-  );
-}
-export const Popover = ({
-  open,
-  anchorEl,
-  onClose: _onClose,
-  children,
+export const List = ({
+  dense: _dense,
+  disablePadding: _disablePadding,
+  subheader: _subheader,
   sx: _sx,
   ...props
-}: AnyProps) => {
-  if (!open || !anchorEl) return null;
-  const rect = anchorEl.getBoundingClientRect?.() || { top: 0, left: 0, height: 0, width: 0 };
-  return (
-    <div
-      style={{
-        position: 'fixed',
-        zIndex: 1000,
-        top: rect.top + rect.height + 4,
-        left: rect.left,
-        background: '#fff',
-        border: '1px solid #f0f0f0',
-        borderRadius: 6,
-        padding: 12,
-      }}
-      {...omitSx(props as any)}
-    >
-      {children}
-    </div>
-  );
-};
-
-export const List = ({ sx: _sx, ...props }: AnyProps) => (
-  <div role="list" {...omitSx(props as any)} />
-);
-export const ListItem = ({ button: _button, selected, sx: _sx, ...props }: AnyProps) => (
+}: AnyProps) => <div role="list" {...omitSx(props as any)} />;
+export const ListItem = ({
+  button: _button,
+  selected,
+  dense: _dense,
+  disableGutters: _disableGutters,
+  disableTypography: _disableTypography,
+  sx: _sx,
+  ...props
+}: AnyProps) => (
   <div
     role="listitem"
     style={{ padding: 12, borderRadius: 6, background: selected ? '#e6f4ff' : undefined }}
@@ -631,7 +906,13 @@ export const ListItemButton = ({ selected, sx: _sx, ...props }: AnyProps) => (
     {...omitSx(props as any)}
   />
 );
-export const ListItemText = ({ primary, secondary, sx: _sx, ...props }: AnyProps) => (
+export const ListItemText = ({
+  primary,
+  secondary,
+  disableTypography: _disableTypography,
+  sx: _sx,
+  ...props
+}: AnyProps) => (
   <div style={{ flex: 1, minWidth: 0 }} {...omitSx(props as any)}>
     <div style={{ fontWeight: 500 }}>{primary || props.children}</div>
     {secondary && <div style={{ color: 'rgba(0,0,0,.65)', fontSize: 13 }}>{secondary}</div>}

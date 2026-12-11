@@ -36,7 +36,7 @@ function makeStatusDefs(theme: Theme): {
     },
     InstanceStatusOnHold: {
       label: t('instances|on_hold'),
-      color: theme.palette.grey['400'],
+      color: theme.palette.grey?.['400'] || '#d9d9d9',
       icon: pauseCircle,
       queryValue: '8',
     },
@@ -66,7 +66,7 @@ function makeStatusDefs(theme: Theme): {
     },
     InstanceStatusUpdateGranted: {
       label: t('instances|update_granted'),
-      color: theme.palette.sapphireColor,
+      color: theme.palette.sapphireColor || '#1b5c91',
       icon: playCircle,
       queryValue: '2',
     },

@@ -19,7 +19,7 @@ const classes = {
 const StyledBreadcrumbs = styled(Breadcrumbs)(({ theme }: { theme: any }) => ({
   [`& .${classes.breadCrumbsItem}`]: {
     '& > a': {
-      color: theme.palette.text.secondary,
+      color: theme?.palette?.text?.secondary || 'rgba(0, 0, 0, 0.65)',
     },
   },
 }));

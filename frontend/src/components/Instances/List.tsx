@@ -333,8 +333,8 @@ function ListView(props: ListViewProps) {
     // We use this function without any filter to get the total number of instances
     // in the group.
     const queryParams = new URLSearchParams(window.location.search);
-    const duration = queryParams.get('period');
-    API.getInstancesCount(application.id, group.id, duration as string)
+    const duration = queryParams.get('period') || '1d';
+    API.getInstancesCount(application.id, group.id, duration)
       .then(result => {
         setTotalInstances(result);
       })

@@ -65,6 +65,10 @@ function GroupLayout() {
     return <Navigate to="/404" replace />;
   }
 
+  if (applications.length > 0 && !groupToUpdate) {
+    return <Navigate to={`/apps/${appID}`} replace />;
+  }
+
   return (
     <div>
       <SectionHeader

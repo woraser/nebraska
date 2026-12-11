@@ -8,7 +8,7 @@ export default function PageTitle({
   children?: React.ReactNode;
 }) {
   React.useEffect(() => {
-    document.title = title || '';
+    document.title = title || 'Nebraska 更新管理';
   }, [title]);
 
   return <>{children}</>;

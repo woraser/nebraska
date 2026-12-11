@@ -18,15 +18,18 @@ function ApplicationLayout() {
   const { t } = useTranslation();
 
   function onChange() {
-    setApplications(applications);
+    setApplications(applicationsStore().getCachedApplications() || []);
   }
 
   React.useEffect(() => {
+    if (appID) {
+      applicationsStore().getApplication(appID);
+    }
     applicationsStore().addChangeListener(onChange);
     return () => {
       applicationsStore().removeChangeListener(onChange);
     };
-  });
+  }, [appID]);
 
   let appName = '';
   const application = _.findWhere(applications, { id: appID });
@@ -37,6 +40,10 @@ function ApplicationLayout() {
 
   if (!appID) {
     return <Navigate to="/404" replace />;
+  }
+
+  if (applications.length > 0 && !application) {
+    return <Navigate to="/apps" replace />;
   }
 
   return (

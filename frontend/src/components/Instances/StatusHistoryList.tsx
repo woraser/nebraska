@@ -1,12 +1,12 @@
-import { styled } from '@mui/material/styles';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
 import { useTranslation } from 'react-i18next';
 
 import { InstanceStatusHistory } from '../../api/apiDataTypes';
+import { styled } from '../../compat/antd-mui/styles';
+import Table from '../../compat/antd-mui/Table';
+import TableBody from '../../compat/antd-mui/TableBody';
+import TableCell from '../../compat/antd-mui/TableCell';
+import TableHead from '../../compat/antd-mui/TableHead';
+import TableRow from '../../compat/antd-mui/TableRow';
 import StatusHistoryItem from './StatusHistoryItem';
 
 const PREFIX = 'StatusHistoryList';

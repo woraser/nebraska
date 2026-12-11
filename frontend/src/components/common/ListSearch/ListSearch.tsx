@@ -1,6 +1,7 @@
-import Input from '@mui/material/Input';
-import { styled } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
+
+import Input from '../../../compat/antd-mui/Input';
+import { styled } from '../../../compat/antd-mui/styles';
 
 const PREFIX = 'ListSearch';
 
@@ -9,7 +10,7 @@ const classes = {
   input: `${PREFIX}-input`,
 };
 
-const Root = styled('div')(({ theme }) => ({
+const Root = styled('div')(({ theme }: { theme: any }) => ({
   [`&.${classes.container}`]: {
     display: 'flex',
     flexWrap: 'wrap',

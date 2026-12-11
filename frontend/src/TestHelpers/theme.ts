@@ -1,5 +1,5 @@
-import { green } from '@mui/material/colors';
-import { createTheme } from '@mui/material/styles';
+import { green } from '../compat/antd-mui/colors';
+import { createTheme } from '../compat/antd-mui/styles';
 
 export const theme = createTheme({
   palette: {

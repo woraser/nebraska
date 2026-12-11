@@ -1,11 +1,11 @@
 import '../../i18n/config.ts';
 
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Group } from '../../api/apiDataTypes';
+import { StyledEngineProvider, ThemeProvider } from '../../compat/antd-mui/styles';
 import { PureGroupItem } from '../../components/Groups/GroupItem';
 import { makeGroup } from '../../TestHelpers/groups';
 import { theme } from '../../TestHelpers/theme';

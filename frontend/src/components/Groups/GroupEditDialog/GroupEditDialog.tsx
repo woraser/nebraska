@@ -1,13 +1,3 @@
-import { Box, Divider, useTheme } from '@mui/material';
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import { styled } from '@mui/material/styles';
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
 import { Form, Formik } from 'formik';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +5,16 @@ import { useParams } from 'react-router';
 import * as Yup from 'yup';
 
 import { Group } from '../../../api/apiDataTypes';
+import { Box, Divider, useTheme } from '../../../compat/antd-mui';
+import Button from '../../../compat/antd-mui/Button';
+import Dialog from '../../../compat/antd-mui/Dialog';
+import DialogActions from '../../../compat/antd-mui/DialogActions';
+import DialogContent from '../../../compat/antd-mui/DialogContent';
+import DialogContentText from '../../../compat/antd-mui/DialogContentText';
+import DialogTitle from '../../../compat/antd-mui/DialogTitle';
+import { styled } from '../../../compat/antd-mui/styles';
+import Tab from '../../../compat/antd-mui/Tab';
+import Tabs from '../../../compat/antd-mui/Tabs';
 import { applicationsStore } from '../../../stores/Stores';
 import { MAX_UPDATES_PER_TIME_PERIOD } from '../../../utils/helpers';
 import { useInstanceMode } from '../../../utils/instanceMode';
@@ -149,10 +149,10 @@ export default function GroupEditDialog(props: GroupEditDialogProps) {
               value={groupEditActiveTab}
               onChange={onEditGroupTabChange}
               classes={{ indicator: classes.indicator }}
-              aria-label="group edit form tabs"
+              aria-label="分组编辑表单页签"
             >
-              <Tab label="Details" />
-              <Tab label="Policy" />
+              <Tab label="详情" />
+              <Tab label="策略" />
             </Tabs>
             <Divider />
           </Box>

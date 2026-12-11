@@ -1,11 +1,11 @@
-import EditIcon from '@mui/icons-material/Edit';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import { Box, Button, Grid, Paper, Tooltip, Typography } from '@mui/material';
 import { TFunction } from 'i18next';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Group } from '../../api/apiDataTypes';
+import { EditIcon } from '../../compat/antd-icons';
+import { LockOutlinedIcon } from '../../compat/antd-icons';
+import { Box, Button, Grid, Paper, Tooltip, Typography } from '../../compat/antd-mui';
 import {
   effectivePolicy,
   GroupPolicy,

@@ -1,9 +1,9 @@
-import { ThemeProvider } from '@mui/material/styles';
 import { render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Application, Group } from '../../api/apiDataTypes';
+import { ThemeProvider } from '../../compat/antd-mui/styles';
 import ListView from '../../components/Instances/List';
 import themes from '../../lib/themes';
 

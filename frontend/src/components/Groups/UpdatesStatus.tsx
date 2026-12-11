@@ -1,7 +1,8 @@
-import CheckIcon from '@mui/icons-material/Check';
-import CloseIcon from '@mui/icons-material/Close';
-import { Box } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+
+import { CheckIcon } from '../../compat/antd-icons';
+import { CloseIcon } from '../../compat/antd-icons';
+import { Box } from '../../compat/antd-mui';
 
 export default function UpdatesStatus(props: { enabled: boolean; pausedHere?: boolean }) {
   const { t } = useTranslation();
@@ -11,7 +12,7 @@ export default function UpdatesStatus(props: { enabled: boolean; pausedHere?: bo
       <>
         <Box>{t('frequent|enabled')}</Box>
         <Box>
-          <CheckIcon sx={{ color: theme => theme.palette.success.main }} fontSize="small" />
+          <CheckIcon sx={{ color: (theme: any) => theme.palette.success.main }} fontSize="small" />
         </Box>
       </>
     );

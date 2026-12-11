@@ -1,11 +1,11 @@
 import '../../i18n/config.ts';
 
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
+import { StyledEngineProvider, ThemeProvider } from '../../compat/antd-mui/styles';
 import ModalButton from '../../components/common/ModalButton';
 import MoreMenu from '../../components/common/MoreMenu';
 import { theme } from '../../TestHelpers/theme';

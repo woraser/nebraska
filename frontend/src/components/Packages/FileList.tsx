@@ -1,16 +1,16 @@
 import { Icon } from '@iconify/react';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Grid from '@mui/material/Grid';
-import IconButton from '@mui/material/IconButton';
-import List from '@mui/material/List';
-import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
-import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { File, Package } from '../../api/apiDataTypes';
+import Box from '../../compat/antd-mui/Box';
+import Button from '../../compat/antd-mui/Button';
+import Grid from '../../compat/antd-mui/Grid';
+import IconButton from '../../compat/antd-mui/IconButton';
+import List from '../../compat/antd-mui/List';
+import ListItemSecondaryAction from '../../compat/antd-mui/ListItemSecondaryAction';
+import TextField from '../../compat/antd-mui/TextField';
+import Typography from '../../compat/antd-mui/Typography';
 import addIcon from '../../icons/mdi/plus.json';
 import ListItem from '../common/ListItem';
 import MoreMenu from '../common/MoreMenu';

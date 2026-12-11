@@ -1,3 +1,9 @@
+import { Field, Form, Formik, FormikErrors, FormikHelpers } from 'formik';
+import { TFunction } from 'i18next';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { Group, GroupLocalOverrides } from '../../api/apiDataTypes';
 import {
   Box,
   Checkbox,
@@ -7,20 +13,14 @@ import {
   FormLabel,
   Switch,
   Typography,
-} from '@mui/material';
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import { Field, Form, Formik, FormikErrors, FormikHelpers } from 'formik';
-import { TextField } from 'formik-mui';
-import { TFunction } from 'i18next';
-import React from 'react';
-import { useTranslation } from 'react-i18next';
-
-import { Group, GroupLocalOverrides } from '../../api/apiDataTypes';
+} from '../../compat/antd-mui';
+import Button from '../../compat/antd-mui/Button';
+import Dialog from '../../compat/antd-mui/Dialog';
+import DialogActions from '../../compat/antd-mui/DialogActions';
+import DialogContent from '../../compat/antd-mui/DialogContent';
+import DialogContentText from '../../compat/antd-mui/DialogContentText';
+import DialogTitle from '../../compat/antd-mui/DialogTitle';
+import { TextField } from '../../compat/formik-mui';
 import { applicationsStore } from '../../stores/Stores';
 import { effectivePolicy } from '../../utils/groupPolicy';
 import { MAX_UPDATES_PER_TIME_PERIOD } from '../../utils/helpers';

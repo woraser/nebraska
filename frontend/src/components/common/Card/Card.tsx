@@ -1,11 +1,12 @@
-import { Box } from '@mui/material';
-import Divider from '@mui/material/Divider';
-import Grid from '@mui/material/Grid';
-import Link from '@mui/material/Link';
-import { useTheme } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
 import React from 'react';
 import { Link as RouterLink } from 'react-router';
+
+import { Box } from '../../../compat/antd-mui';
+import Divider from '../../../compat/antd-mui/Divider';
+import Grid from '../../../compat/antd-mui/Grid';
+import Link from '../../../compat/antd-mui/Link';
+import { useTheme } from '../../../compat/antd-mui/styles';
+import Typography from '../../../compat/antd-mui/Typography';
 
 export interface CardFeatureLabelProps {
   children: React.ReactNode;
@@ -16,7 +17,7 @@ export function CardFeatureLabel(props: CardFeatureLabelProps) {
     <Typography
       component="span"
       sx={{
-        color: theme => theme.palette.text.secondary,
+        color: (theme: any) => theme.palette.text.secondary,
         textTransform: 'uppercase',
         fontSize: '1rem',
       }}
@@ -36,7 +37,7 @@ export function CardDescriptionLabel(props: CardDescriptionLabelProps) {
       <Typography
         component="span"
         sx={{
-          color: theme => theme.palette.text.secondary,
+          color: (theme: any) => theme.palette.text.secondary,
           fontSize: '0.875rem',
         }}
       >
@@ -118,7 +119,7 @@ export function CardHeader(props: CardHeaderProps) {
             <Box bgcolor={theme.palette.lightSilverShade} px={1} display="inline-block">
               <Typography
                 sx={{
-                  color: theme => theme.palette.text.secondary,
+                  color: (theme: any) => theme.palette.text.secondary,
                   fontSize: '1rem',
                 }}
                 arial-label="group-id"

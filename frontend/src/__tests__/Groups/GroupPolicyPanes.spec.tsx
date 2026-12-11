@@ -1,10 +1,10 @@
 import '../../i18n/config.ts';
 
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Group } from '../../api/apiDataTypes';
+import { StyledEngineProvider, ThemeProvider } from '../../compat/antd-mui/styles';
 import GroupPolicyPanes from '../../components/Groups/GroupPolicyPanes';
 import { makeGroup } from '../../TestHelpers/groups';
 import { theme } from '../../TestHelpers/theme';

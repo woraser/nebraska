@@ -1,0 +1,23 @@
+{
+  "confirmation_prompt": "确定…？",
+  "no_data_message": "暂无数据。",
+  "open_menu": "打开菜单",
+  "other_option": "其他",
+  "pick_timezone": "选择时区",
+  "search_timezone_prompt": "输入以搜索时区",
+  "timezone_label": "时区",
+  "breadcrumbs_label": "面包屑导航",
+  "min_value_error": "必须大于或等于 {{number}}",
+  "max_length_error": "必须少于 {{number}} 个字符",
+  "positive_number_error": "必须是正数",
+  "valid_hash_error": "必须是有效哈希（少于 {{number}} 个字符）",
+  "integer_number_error": "必须是整数",
+  "valid_filename_error": "必须输入有效文件名（少于 {{number}} 个字符）",
+  "reverse_domain_id_error": "必须是反向域名 ID，例如 io.example.MyApp",
+  "generic_error": "操作失败。请检查表单或稍后重试…",
+  "authentication_error": "认证错误",
+  "authentication_failed": "认证失败",
+  "auth_error_help": "如果问题持续存在，请联系管理员。",
+  "go_back": "返回",
+  "admin_writes_unavailable": "仅在控制节点或单节点可用"
+}

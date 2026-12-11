@@ -1,13 +1,13 @@
-import { Box } from '@mui/material';
-import Grid from '@mui/material/Grid';
-import Link from '@mui/material/Link';
-import ListItem from '@mui/material/ListItem';
-import Typography from '@mui/material/Typography';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router';
 
 import { Activity } from '../../api/apiDataTypes';
+import { Box } from '../../compat/antd-mui';
+import Grid from '../../compat/antd-mui/Grid';
+import Link from '../../compat/antd-mui/Link';
+import ListItem from '../../compat/antd-mui/ListItem';
+import Typography from '../../compat/antd-mui/Typography';
 import { toLocaleString } from '../../i18n/dateTime';
 import { activityStore } from '../../stores/Stores';
 import ActivityItemIcon from './ActivityItemIcon';

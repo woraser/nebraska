@@ -1,9 +1,9 @@
-import IconButton from '@mui/material/IconButton';
-import Popover from '@mui/material/Popover';
-import { styled } from '@mui/material/styles';
 import React from 'react';
 import { TwitterPicker } from 'react-color';
 
+import IconButton from '../../../compat/antd-mui/IconButton';
+import Popover from '../../../compat/antd-mui/Popover';
+import { styled } from '../../../compat/antd-mui/styles';
 import ChannelAvatar from '../../Channels/ChannelAvatar';
 
 const PREFIX = 'ColorPicker';

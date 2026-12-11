@@ -1,16 +1,16 @@
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import MenuItem from '@mui/material/MenuItem';
 import { Field, Form, Formik } from 'formik';
-import { TextField } from 'formik-mui';
 import { useTranslation } from 'react-i18next';
 import * as Yup from 'yup';
 
 import { Application } from '../../api/apiDataTypes';
+import Button from '../../compat/antd-mui/Button';
+import Dialog from '../../compat/antd-mui/Dialog';
+import DialogActions from '../../compat/antd-mui/DialogActions';
+import DialogContent from '../../compat/antd-mui/DialogContent';
+import DialogContentText from '../../compat/antd-mui/DialogContentText';
+import DialogTitle from '../../compat/antd-mui/DialogTitle';
+import MenuItem from '../../compat/antd-mui/MenuItem';
+import { TextField } from '../../compat/formik-mui';
 import { applicationsStore } from '../../stores/Stores';
 import { REGEX_REVERSE_DOMAIN_ID } from '../../utils/regex';
 

@@ -13,11 +13,23 @@ tools_dir="$(dirname "${0}")"
 binary="${tools_dir}/../bin/nebraska"
 static_dir="${tools_dir}/../../frontend/dist"
 
+# Load local backend configuration, including NEBRASKA_DB_URL.
+if [[ -f "${tools_dir}/../.env" ]]; then
+    set -a
+    # shellcheck disable=SC1091
+    . "${tools_dir}/../.env"
+    set +a
+fi
+
 opts=(
     -auth-mode noop
     -http-log
     -http-static-dir "${static_dir}"
 )
+
+if [[ -n "${NEBRASKA_PORT:-}" ]]; then
+    opts+=(-port "${NEBRASKA_PORT}")
+fi
 
 # Guard against Bash 3.2 'unbound variable' error on empty "$@" under 'set -u'
 if [[ "${#}" -gt 0 ]]; then

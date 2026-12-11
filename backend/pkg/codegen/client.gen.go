@@ -190,6 +190,9 @@ type ClientInterface interface {
 
 	CreatePackage(ctx context.Context, appIDorProductID string, body CreatePackageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UploadPackageWithBody request with any body
+	UploadPackageWithBody(ctx context.Context, appIDorProductID string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeletePackage request
 	DeletePackage(ctx context.Context, appIDorProductID string, packageID string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -661,6 +664,18 @@ func (c *Client) CreatePackageWithBody(ctx context.Context, appIDorProductID str
 
 func (c *Client) CreatePackage(ctx context.Context, appIDorProductID string, body CreatePackageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreatePackageRequest(c.Server, appIDorProductID, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UploadPackageWithBody(ctx context.Context, appIDorProductID string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUploadPackageRequestWithBody(c.Server, appIDorProductID, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2620,6 +2635,42 @@ func NewCreatePackageRequestWithBody(server string, appIDorProductID string, con
 	return req, nil
 }
 
+// NewUploadPackageRequestWithBody generates requests for UploadPackage with any type of body
+func NewUploadPackageRequestWithBody(server string, appIDorProductID string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "appIDorProductID", runtime.ParamLocationPath, appIDorProductID)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/apps/%s/packages/upload", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewDeletePackageRequest generates requests for DeletePackage
 func NewDeletePackageRequest(server string, appIDorProductID string, packageID string) (*http.Request, error) {
 	var err error
@@ -3340,6 +3391,9 @@ type ClientWithResponsesInterface interface {
 
 	CreatePackageWithResponse(ctx context.Context, appIDorProductID string, body CreatePackageJSONRequestBody, reqEditors ...RequestEditorFn) (*CreatePackageResponse, error)
 
+	// UploadPackageWithBodyWithResponse request with any body
+	UploadPackageWithBodyWithResponse(ctx context.Context, appIDorProductID string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadPackageResponse, error)
+
 	// DeletePackageWithResponse request
 	DeletePackageWithResponse(ctx context.Context, appIDorProductID string, packageID string, reqEditors ...RequestEditorFn) (*DeletePackageResponse, error)
 
@@ -4013,6 +4067,29 @@ func (r CreatePackageResponse) StatusCode() int {
 	return 0
 }
 
+type UploadPackageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *UploadedPackageMetadata
+	JSON403      *ErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r UploadPackageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UploadPackageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type DeletePackageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -4645,6 +4722,15 @@ func (c *ClientWithResponses) CreatePackageWithResponse(ctx context.Context, app
 		return nil, err
 	}
 	return ParseCreatePackageResponse(rsp)
+}
+
+// UploadPackageWithBodyWithResponse request with arbitrary body returning *UploadPackageResponse
+func (c *ClientWithResponses) UploadPackageWithBodyWithResponse(ctx context.Context, appIDorProductID string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadPackageResponse, error) {
+	rsp, err := c.UploadPackageWithBody(ctx, appIDorProductID, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUploadPackageResponse(rsp)
 }
 
 // DeletePackageWithResponse request returning *DeletePackageResponse
@@ -5564,6 +5650,39 @@ func ParseCreatePackageResponse(rsp *http.Response) (*CreatePackageResponse, err
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Package
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUploadPackageResponse parses an HTTP response from a UploadPackageWithResponse call
+func ParseUploadPackageResponse(rsp *http.Response) (*UploadPackageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UploadPackageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UploadedPackageMetadata
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

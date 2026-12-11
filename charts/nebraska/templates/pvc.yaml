@@ -1,29 +1,29 @@
-{{- if .Values.config.hostFlatcarPackages.persistence.enabled }}
+{{- if and .Values.config.packagesUpload.path .Values.config.packagesUpload.persistence.enabled }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ include "nebraska.fullname" . }}-packages
+  name: {{ include "nebraska.fullname" . }}-uploaded-packages
   labels:
     {{- include "nebraska.labels" . | nindent 4 }}
-    {{- with .Values.config.hostFlatcarPackages.persistence.labels }}
+    {{- with .Values.config.packagesUpload.persistence.labels }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
     {{- with .Values.extraLabels }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
   annotations:
-    {{- with .Values.config.hostFlatcarPackages.persistence.annotations }}
+    {{- with .Values.config.packagesUpload.persistence.annotations }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
     {{- with .Values.extraAnnotations }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
 spec:
-  accessModes: {{ .Values.config.hostFlatcarPackages.persistence.accessModes }}
+  accessModes: {{ .Values.config.packagesUpload.persistence.accessModes }}
   resources:
     requests:
-      storage: {{ .Values.config.hostFlatcarPackages.persistence.size }}
-  {{- if .Values.config.hostFlatcarPackages.persistence.storageClass }}
-  storageClassName: {{ .Values.config.hostFlatcarPackages.persistence.storageClass }}
+      storage: {{ .Values.config.packagesUpload.persistence.size }}
+  {{- if .Values.config.packagesUpload.persistence.storageClass }}
+  storageClassName: {{ .Values.config.packagesUpload.persistence.storageClass }}
   {{- end }}
 {{- end }}

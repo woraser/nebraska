@@ -1,9 +1,10 @@
-import MuiTab from '@mui/material/Tab';
-import MuiTabs from '@mui/material/Tabs';
-import Typography, { TypographyProps } from '@mui/material/Typography';
-import { ReactElement } from 'react';
 import React from 'react';
+import { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import MuiTab from '../../../compat/antd-mui/Tab';
+import MuiTabs from '../../../compat/antd-mui/Tabs';
+import Typography, { TypographyProps } from '../../../compat/antd-mui/Typography';
 
 function a11yProps(index: number) {
   return {

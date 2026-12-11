@@ -19,10 +19,10 @@ vi.mock('../../api/API', async () => ({
 
 import '../../i18n/config.ts';
 
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 
+import { StyledEngineProvider, ThemeProvider } from '../../compat/antd-mui/styles';
 import List from '../../components/Packages/List.tsx';
 import themes from '../../lib/themes';
 import { makeStore } from '../../TestHelpers/store';

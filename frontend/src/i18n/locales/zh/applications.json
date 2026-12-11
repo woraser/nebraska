@@ -1,0 +1,17 @@
+{
+  "add_application": "新增应用",
+  "applications": "应用",
+  "confirm_delete_application": "确定要删除这个应用吗？",
+  "do_not_copy": "不复制",
+  "example_app_id": "示例：io.example.MyApp",
+  "groups_channels": "分组/渠道",
+  "instances_title": "实例",
+  "description_none_provided": "暂无描述",
+  "no_results_found": "未找到结果。",
+  "none": "无",
+  "update_application": "更新应用",
+  "instances": "个实例",
+  "time_last_24_hours": "最近 24 小时",
+  "no_app_yet": "还没有创建应用。<1/><2/>点击上方加号创建第一个应用。",
+  "clone_channels_groups_from_another_app": "从其他应用复制渠道和分组"
+}

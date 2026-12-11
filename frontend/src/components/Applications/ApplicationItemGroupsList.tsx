@@ -1,7 +1,7 @@
-import { Box, Divider } from '@mui/material';
 import { Fragment } from 'react';
 
 import { Group } from '../../api/apiDataTypes';
+import { Box, Divider } from '../../compat/antd-mui';
 import ApplicationItemGroupItem from './ApplicationItemGroupItem';
 
 export default function ApplicationItemGroupsList(props: {

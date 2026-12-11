@@ -4,8 +4,10 @@ import (
 	"database/sql"
 	"embed"
 	"fmt"
+	"net/url"
 	"os"
 	"strconv"
+	"strings"
 
 	//register "pgx" sql driver
 	"github.com/doug-martin/goqu/v9"
@@ -37,6 +39,60 @@ const (
 )
 
 var l = logger.New("api")
+
+// normalizeNavicatDBURL converts Navicat connection URIs into a PostgreSQL URL.
+// It accepts the format exported by Navicat, for example:
+// navicat://conn.mysql?Conn.Host=...&Conn.Port=...&Conn.Username=...
+func normalizeNavicatDBURL(rawURL string) (string, error) {
+	parsed, err := url.Parse(rawURL)
+	if err != nil {
+		return "", fmt.Errorf("parsing NEBRASKA_DB_URL: %w", err)
+	}
+
+	query := parsed.Query()
+	host := query.Get("Conn.Host")
+	port := query.Get("Conn.Port")
+	user := query.Get("Conn.Username")
+	password := query.Get("Conn.Password")
+	if password == "" {
+		password = os.Getenv("NEBRASKA_DB_PASSWORD")
+	}
+	database := query.Get("Conn.InitialDatabase")
+	if database == "" {
+		database = query.Get("Conn.Database")
+	}
+	if database == "" {
+		database = os.Getenv("NEBRASKA_DB_NAME")
+	}
+	if database == "" {
+		database = "nebraska"
+	}
+	if host == "" {
+		return "", fmt.Errorf("NEBRASKA_DB_URL is a Navicat URI without Conn.Host")
+	}
+	if port == "" {
+		port = "5432"
+	}
+	if user == "" {
+		user = "postgres"
+	}
+	if strings.EqualFold(query.Get("Conn.UseSSL"), "true") {
+		return (&url.URL{
+			Scheme:   "postgres",
+			User:     url.UserPassword(user, password),
+			Host:     host + ":" + port,
+			Path:     "/" + database,
+			RawQuery: "sslmode=require&connect_timeout=10",
+		}).String(), nil
+	}
+	return (&url.URL{
+		Scheme:   "postgres",
+		User:     url.UserPassword(user, password),
+		Host:     host + ":" + port,
+		Path:     "/" + database,
+		RawQuery: "sslmode=disable&connect_timeout=10",
+	}).String(), nil
+}
 
 const migrationsTable = "database_migrations"
 
@@ -89,6 +145,8 @@ func (api *API) withMigrationsDB(fn func(*sqlx.DB) error) error {
 
 // New creates a new API instance, creates the underlying db connection.
 func New(options ...func(*API) error) (*API, error) {
+	var err error
+
 	api := &API{
 		dbDriver:        "pgx",
 		dbURL:           os.Getenv("NEBRASKA_DB_URL"),
@@ -97,9 +155,12 @@ func New(options ...func(*API) error) (*API, error) {
 
 	if api.dbURL == "" {
 		api.dbURL = defaultDbURL
+	} else if strings.HasPrefix(api.dbURL, "navicat://") {
+		api.dbURL, err = normalizeNavicatDBURL(api.dbURL)
+		if err != nil {
+			return nil, err
+		}
 	}
-
-	var err error
 
 	var (
 		maxOpenConns    int

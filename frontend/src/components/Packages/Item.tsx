@@ -1,15 +1,15 @@
 import { InlineIcon } from '@iconify/react';
-import Grid from '@mui/material/Grid';
-import ListItem from '@mui/material/ListItem';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
-import ListItemText from '@mui/material/ListItemText';
-import { styled } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import _ from 'underscore';
 
 import { Channel, Package } from '../../api/apiDataTypes';
+import Grid from '../../compat/antd-mui/Grid';
+import ListItem from '../../compat/antd-mui/ListItem';
+import ListItemIcon from '../../compat/antd-mui/ListItemIcon';
+import ListItemSecondaryAction from '../../compat/antd-mui/ListItemSecondaryAction';
+import ListItemText from '../../compat/antd-mui/ListItemText';
+import { styled } from '../../compat/antd-mui/styles';
+import Typography from '../../compat/antd-mui/Typography';
 import { makeLocaleTime } from '../../i18n/dateTime';
 import flatcarIcon from '../../icons/flatcar-logo.json';
 import cancelIcon from '../../icons/mdi/cancel.json';
@@ -52,7 +52,7 @@ const containerIcons: {
   [key: string]: any;
 } = {
   1: { icon: flatcarIcon, name: 'Flatcar' },
-  other: { icon: cubeOutline, name: 'Other' },
+  other: { icon: cubeOutline, name: '其他' },
 };
 
 interface ItemProps {

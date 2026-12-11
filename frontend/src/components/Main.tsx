@@ -1,9 +1,10 @@
-import Container from '@mui/material/Container';
-import CssBaseline from '@mui/material/CssBaseline';
-import Link from '@mui/material/Link';
-import { visuallyHidden } from '@mui/utils';
 import { Outlet, Route, Routes } from 'react-router';
 
+import { visuallyHidden } from '../compat/antd-mui';
+import { AntdRoot } from '../compat/antd-mui';
+import Container from '../compat/antd-mui/Container';
+import CssBaseline from '../compat/antd-mui/CssBaseline';
+import Link from '../compat/antd-mui/Link';
 import ThemeProviderNexti18n from '../i18n/ThemeProviderNexti18n';
 import themes, { getThemeName, usePrefersColorScheme } from '../lib/themes';
 import AuthGuard from './AuthGuard';
@@ -20,8 +21,8 @@ import LoadingPage from './LoadingPage';
 
 function SkipLink() {
   return (
-    <Link href="#main" style={visuallyHidden} underline="hover">
-      Skip to main content
+    <Link href="#main" style={visuallyHidden()} underline="hover">
+      跳转到主要内容
     </Link>
   );
 }
@@ -33,36 +34,41 @@ export default function Main() {
   const themeName = getThemeName() || 'light';
 
   return (
-    <ThemeProviderNexti18n theme={themes[themeName]}>
-      <CssBaseline />
-      <SkipLink />
-      <Header />
-      <Container component="main" id="main" sx={{ paddingTop: '0.52rem' }}>
-        <Routes>
-          <Route path="/404" element={<PageNotFoundLayout />} />
-          <Route path="/auth/error" element={<AuthErrorLayout />} />
-          <Route
-            element={
-              <AuthGuard>
-                <Outlet />
-              </AuthGuard>
-            }
-          >
-            <Route path="/" element={<MainLayout />} />
-            <Route path="/apps" element={<MainLayout />} />
-            <Route path="/apps/:appID" element={<ApplicationLayout />} />
-            <Route path="/apps/:appID/groups/:groupID" element={<GroupLayout />} />
-            <Route path="/apps/:appID/groups/:groupID/instances" element={<InstanceListLayout />} />
+    <AntdRoot>
+      <ThemeProviderNexti18n theme={themes[themeName]}>
+        <CssBaseline />
+        <SkipLink />
+        <Header />
+        <Container component="main" id="main" sx={{ paddingTop: '0.52rem' }}>
+          <Routes>
+            <Route path="/404" element={<PageNotFoundLayout />} />
+            <Route path="/auth/error" element={<AuthErrorLayout />} />
             <Route
-              path="/apps/:appID/groups/:groupID/instances/:instanceID"
-              element={<InstanceLayout />}
-            />
-            <Route path="/auth/callback" element={<LoadingPage />} />
-          </Route>
-          <Route path="*" element={<PageNotFoundLayout />} />
-        </Routes>
-        <Footer />
-      </Container>
-    </ThemeProviderNexti18n>
+              element={
+                <AuthGuard>
+                  <Outlet />
+                </AuthGuard>
+              }
+            >
+              <Route path="/" element={<MainLayout />} />
+              <Route path="/apps" element={<MainLayout />} />
+              <Route path="/apps/:appID" element={<ApplicationLayout />} />
+              <Route path="/apps/:appID/groups/:groupID" element={<GroupLayout />} />
+              <Route
+                path="/apps/:appID/groups/:groupID/instances"
+                element={<InstanceListLayout />}
+              />
+              <Route
+                path="/apps/:appID/groups/:groupID/instances/:instanceID"
+                element={<InstanceLayout />}
+              />
+              <Route path="/auth/callback" element={<LoadingPage />} />
+            </Route>
+            <Route path="*" element={<PageNotFoundLayout />} />
+          </Routes>
+          <Footer />
+        </Container>
+      </ThemeProviderNexti18n>
+    </AntdRoot>
   );
 }

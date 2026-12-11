@@ -14,11 +14,11 @@ vi.mock('../../components/Groups/GroupItem', () => ({ default: () => <li>group</
 
 import '../../i18n/config.ts';
 
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
 
+import { StyledEngineProvider, ThemeProvider } from '../../compat/antd-mui/styles';
 import GroupList from '../../components/Groups/GroupList';
 import { makeGroup } from '../../TestHelpers/groups';
 import { makeStore } from '../../TestHelpers/store';

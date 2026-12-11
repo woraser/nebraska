@@ -1,6 +1,6 @@
-import { Theme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 
+import { Theme } from '../../compat/antd-mui';
 import alertCircleOutline from '../../icons/mdi/alert-circle-outline.json';
 import checkCircleOutline from '../../icons/mdi/check-circle-outline.json';
 import downloadCircleOutline from '../../icons/mdi/download-circle-outline.json';

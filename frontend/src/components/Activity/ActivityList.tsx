@@ -1,8 +1,8 @@
-import MuiList from '@mui/material/List';
-import Typography from '@mui/material/Typography';
 import React from 'react';
 
 import { Activity } from '../../api/apiDataTypes';
+import MuiList from '../../compat/antd-mui/List';
+import Typography from '../../compat/antd-mui/Typography';
 import { makeLocaleTime } from '../../i18n/dateTime';
 import ActivityItem from './ActivityItem';
 

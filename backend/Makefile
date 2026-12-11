@@ -78,7 +78,7 @@ check-distributed-with-container: distributed-service-down
 	$(MAKE) distributed-service-down
 
 run: bin/nebraska
-	./bin/nebraska -auth-mode noop -debug
+	./tools/run-local-nebraska.sh -debug
 
 .PHONY: build
 build: run-generators bin/nebraska
@@ -99,10 +99,13 @@ test-clean-work-tree-backend:
 	fi
 
 .PHONY: tools
-tools: bin/initdb
-
-bin/initdb:
+tools:
 	go build -o bin/initdb ./cmd/initdb
+
+.PHONY: initdb
+initdb: tools
+	./tools/init-db.sh
+
 
 GOLANGCI_LINT_VERSION := v2.15.0
 GOLANGCI_LINT := tools/golangci-lint-$(GOLANGCI_LINT_VERSION)/golangci-lint

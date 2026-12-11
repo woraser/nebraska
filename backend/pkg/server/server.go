@@ -149,6 +149,13 @@ func New(conf *config.Config, db *db.API, adminSvc *admin.Service, runtimeSvc *r
 	// Register API handlers first
 	codegen.RegisterHandlers(e, handlers)
 
+	if conf.PackagesUploadPath != "" {
+		if err := os.MkdirAll(conf.PackagesUploadPath, 0o755); err != nil {
+			return nil, fmt.Errorf("creating packages upload directory: %w", err)
+		}
+		e.Static("/packages/", conf.PackagesUploadPath)
+	}
+
 	if conf.HostFlatcarPackages && conf.FlatcarPackagesPath != "" {
 		e.Static("/flatcar/", conf.FlatcarPackagesPath)
 	}

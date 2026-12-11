@@ -1,11 +1,11 @@
-import ScheduleIcon from '@mui/icons-material/Schedule';
-import { Box, Grid, Tooltip, useTheme } from '@mui/material';
-import ListItem from '@mui/material/ListItem';
-import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
-import ListItemText from '@mui/material/ListItemText';
 import { useTranslation } from 'react-i18next';
 
 import { Channel } from '../../api/apiDataTypes';
+import { ScheduleIcon } from '../../compat/antd-icons';
+import { Box, Grid, Tooltip, useTheme } from '../../compat/antd-mui';
+import ListItem from '../../compat/antd-mui/ListItem';
+import ListItemSecondaryAction from '../../compat/antd-mui/ListItemSecondaryAction';
+import ListItemText from '../../compat/antd-mui/ListItemText';
 import { makeLocaleTime } from '../../i18n/dateTime';
 import { applicationsStore } from '../../stores/Stores';
 import { ARCHES, cleanSemverVersion } from '../../utils/helpers';

@@ -22,6 +22,9 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
+    "paths": {
+      "formik-mui": ["./src/compat/formik-mui/index.tsx"]
+    },
   },
   "include": ["src"],
 }

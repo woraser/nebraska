@@ -1,8 +1,9 @@
-import { Box, Link } from '@mui/material';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router';
+
+import { Box, Link } from '../../compat/antd-mui';
+import Grid from '../../compat/antd-mui/Grid';
+import Typography from '../../compat/antd-mui/Typography';
 
 export function InstanceCountLabel(props: {
   countText: string | number;
@@ -18,7 +19,7 @@ export function InstanceCountLabel(props: {
       <Grid>
         <Typography
           sx={{
-            color: theme => theme.palette.text.secondary,
+            color: (theme: any) => theme.palette.text.secondary,
             fontSize: '1rem;',
             paddingTop: '0.5rem',
           }}
@@ -32,7 +33,7 @@ export function InstanceCountLabel(props: {
             fontSize: '2rem;',
             fontWeight: 700,
             paddingBottom: '0.5rem',
-            color: theme => theme.palette.greyShadeColor,
+            color: (theme: any) => theme.palette.greyShadeColor,
           }}
         >
           {countText}

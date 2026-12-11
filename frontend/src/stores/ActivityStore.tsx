@@ -1,10 +1,10 @@
-import Link from '@mui/material/Link';
 import React from 'react';
 import { Link as RouterLink } from 'react-router';
 import _ from 'underscore';
 
 import API from '../api/API';
 import { Activity } from '../api/apiDataTypes';
+import Link from '../compat/antd-mui/Link';
 import { toLocaleDateString } from '../i18n/dateTime';
 import Store from './BaseStore';
 

@@ -45,7 +45,6 @@ const statusTimelineData = {
 };
 
 class GroupChartsStoreMock extends GroupChartsStore {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async getGroupStatusCountTimeline(_appID: string, _groupID: string, _duration: string) {
     return statusTimelineData;
   }

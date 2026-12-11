@@ -1,5 +1,4 @@
-import Grid from '@mui/material/Grid';
-
+import Grid from '../../../compat/antd-mui/Grid';
 import ActivityContainer from '../../Activity/ActivityContainer';
 import ApplicationList from '../../Applications/ApplicationList';
 

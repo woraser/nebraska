@@ -1,20 +1,18 @@
 import { Icon, IconifyIcon } from '@iconify/react';
-import AccountCircle from '@mui/icons-material/AccountCircle';
-import CreateOutlined from '@mui/icons-material/CreateOutlined';
-import LogoutOutlined from '@mui/icons-material/LogoutOutlined';
-import { Box, Button, Chip, Divider } from '@mui/material';
-import AppBar from '@mui/material/AppBar';
-import IconButton from '@mui/material/IconButton';
-import Menu, { MenuProps } from '@mui/material/Menu';
-import { styled } from '@mui/material/styles';
-import { StyledEngineProvider, Theme, ThemeProvider } from '@mui/material/styles';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
 import DOMPurify from 'dompurify';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import _ from 'underscore';
 
+import { AccountCircle, CreateOutlined, LogoutOutlined } from '../compat/antd-icons';
+import { Box, Button, Chip, Divider } from '../compat/antd-mui';
+import AppBar from '../compat/antd-mui/AppBar';
+import IconButton from '../compat/antd-mui/IconButton';
+import Menu, { MenuProps } from '../compat/antd-mui/Menu';
+import { styled } from '../compat/antd-mui/styles';
+import { StyledEngineProvider, ThemeProvider } from '../compat/antd-mui/styles';
+import Toolbar from '../compat/antd-mui/Toolbar';
+import Typography from '../compat/antd-mui/Typography';
 import nebraskaLogo from '../icons/nebraska-logo.json';
 import themes from '../lib/themes';
 import { setUser, UserState } from '../stores/redux/features/user';
@@ -33,7 +31,7 @@ const classes = {
   email: `${PREFIX}-email`,
 };
 
-const StyledStyledEngineProvider = styled(StyledEngineProvider)(({ theme }) => ({
+const StyledStyledEngineProvider = styled(StyledEngineProvider)(({ theme }: { theme: any }) => ({
   [`& .${classes.title}`]: {
     flexGrow: 1,
     display: 'none',
@@ -60,11 +58,6 @@ const StyledStyledEngineProvider = styled(StyledEngineProvider)(({ theme }) => (
   },
 }));
 
-declare module '@mui/material/styles' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-  interface DefaultTheme extends Theme {}
-}
-
 interface NebraskaConfig {
   title?: string;
   logo?: string;
@@ -89,7 +82,7 @@ function Appbar(props: AppbarProps) {
   const { t } = useTranslation();
 
   React.useEffect(() => {
-    document.title = config?.title || 'Nebraska';
+    document.title = config?.title || 'Nebraska 更新管理';
   }, [config]);
 
   function showAccountMenu() {
@@ -236,7 +229,7 @@ export default function Header() {
     (config.header_style === 'dark' ||
       (config.header_style === undefined && config.appBarColor === 'dark')) ? (
     <StyledStyledEngineProvider injectFirst>
-      (<ThemeProvider theme={themes.dark}>{appBar}</ThemeProvider>)
+      <ThemeProvider theme={themes.dark}>{appBar}</ThemeProvider>
     </StyledStyledEngineProvider>
   ) : (
     appBar

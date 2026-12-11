@@ -1,4 +1,7 @@
-import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import { Field } from 'formik';
+import { useTranslation } from 'react-i18next';
+
+import { HelpOutlineIcon } from '../../../compat/antd-icons';
 import {
   Box,
   Divider,
@@ -9,11 +12,8 @@ import {
   Switch,
   Tooltip,
   Typography,
-} from '@mui/material';
-import { Field } from 'formik';
-import { TextField } from 'formik-mui';
-import { useTranslation } from 'react-i18next';
-
+} from '../../../compat/antd-mui';
+import { TextField } from '../../../compat/formik-mui';
 import TimezonePicker from '../../common/TimezonePicker';
 import RolloutRateFields, { UnitField } from '../RolloutRateFields';
 

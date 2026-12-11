@@ -1,11 +1,11 @@
 import { IconifyIcon, InlineIcon } from '@iconify/react';
-import Grid from '@mui/material/Grid';
-import { useTheme } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
 import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Cell, Label, Pie, PieChart } from 'recharts';
 
+import Grid from '../../compat/antd-mui/Grid';
+import { useTheme } from '../../compat/antd-mui/styles';
+import Typography from '../../compat/antd-mui/Typography';
 import Empty from '../common/EmptyContent';
 import LightTooltip from '../common/LightTooltip';
 import Loader from '../common/Loader';
@@ -141,7 +141,7 @@ function ProgressDoughnut(props: ProgressDoughnutProps) {
               }}
               sx={{
                 fontSize: iconSize,
-                color: theme => color || theme.palette.text.secondary,
+                color: (theme: any) => color || theme.palette.text.secondary,
                 display: 'inline',
                 boxShadow: 'none',
               }}

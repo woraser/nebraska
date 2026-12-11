@@ -19,6 +19,7 @@ type Config struct {
 	EnableSyncer        bool         `koanf:"enable-syncer"`
 	HostFlatcarPackages bool         `koanf:"host-flatcar-packages"`
 	FlatcarPackagesPath string       `koanf:"flatcar-packages-path"`
+	PackagesUploadPath  string       `koanf:"packages-upload-path"`
 	NebraskaURL         string       `koanf:"nebraska-url"`
 	SyncerPkgsURL       string       `koanf:"syncer-packages-url"`
 	HTTPLog             bool         `koanf:"http-log"`
@@ -60,14 +61,15 @@ type Config struct {
 }
 
 const (
-	oidcClientIDEnvName      = "NEBRASKA_OIDC_CLIENT_ID"
-	ghClientIDEnvName        = "NEBRASKA_GITHUB_OAUTH_CLIENT_ID"
-	ghClientSecretEnvName    = "NEBRASKA_GITHUB_OAUTH_CLIENT_SECRET"
-	ghSessionAuthKeyEnvName  = "NEBRASKA_GITHUB_SESSION_SECRET"
-	ghSessionCryptKeyEnvName = "NEBRASKA_GITHUB_SESSION_CRYPT_KEY"
-	ghWebhookSecretEnvName   = "NEBRASKA_GITHUB_WEBHOOK_SECRET"
-	ghEnterpriseURLEnvName   = "NEBRASKA_GITHUB_ENTERPRISE_URL"
-	instanceModeEnvName      = "NEBRASKA_INSTANCE_MODE"
+	oidcClientIDEnvName       = "NEBRASKA_OIDC_CLIENT_ID"
+	ghClientIDEnvName         = "NEBRASKA_GITHUB_OAUTH_CLIENT_ID"
+	ghClientSecretEnvName     = "NEBRASKA_GITHUB_OAUTH_CLIENT_SECRET"
+	ghSessionAuthKeyEnvName   = "NEBRASKA_GITHUB_SESSION_SECRET"
+	ghSessionCryptKeyEnvName  = "NEBRASKA_GITHUB_SESSION_CRYPT_KEY"
+	ghWebhookSecretEnvName    = "NEBRASKA_GITHUB_WEBHOOK_SECRET"
+	ghEnterpriseURLEnvName    = "NEBRASKA_GITHUB_ENTERPRISE_URL"
+	instanceModeEnvName       = "NEBRASKA_INSTANCE_MODE"
+	packagesUploadPathEnvName = "NEBRASKA_PACKAGES_UPLOAD_PATH"
 )
 
 // InstanceMode is the role a node plays in the distributed topology.
@@ -158,6 +160,7 @@ func Parse() (*Config, error) {
 	f.Bool("enable-syncer", false, "Enable Flatcar packages syncer")
 	f.Bool("host-flatcar-packages", false, "Host Flatcar packages in Nebraska")
 	f.String("flatcar-packages-path", "", "Path where Flatcar packages files should be stored")
+	f.String("packages-upload-path", "", "Path where manually uploaded package files are stored and served at /packages/")
 	f.String("nebraska-url", "http://localhost:8000", "nebraska URL (http://host:port - required when hosting Flatcar packages in nebraska)")
 	f.String("syncer-packages-url", "", "use this URL instead of the original one for packages created by the syncer; any {{ARCH}} and {{VERSION}} in the URL will be replaced by the original package's architecture and version, respectively. If this option is not used but the 'host-flatcar-packages' one is, then the URL will be nebraska-url/flatcar/ .")
 	f.Bool("http-log", false, "Enable http requests logging")
@@ -219,6 +222,12 @@ func Parse() (*Config, error) {
 	}
 
 	config.InstanceMode = InstanceMode(mode)
+
+	config.PackagesUploadPath = getPotentialOrEnv(config.PackagesUploadPath, packagesUploadPathEnvName)
+
+	if config.PackagesUploadPath == "" {
+		config.PackagesUploadPath = filepath.Join(os.TempDir(), "nebraska-packages")
+	}
 
 	switch config.AuthMode {
 	case "oidc":

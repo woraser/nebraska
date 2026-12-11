@@ -12,11 +12,11 @@ vi.mock('../../stores/Stores', () => ({
 
 import '../../i18n/config.ts';
 
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
 
+import { StyledEngineProvider, ThemeProvider } from '../../compat/antd-mui/styles';
 import GroupEditDialog from '../../components/Groups/GroupEditDialog';
 import { makeStore } from '../../TestHelpers/store';
 import { theme } from '../../TestHelpers/theme';

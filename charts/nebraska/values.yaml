@@ -42,6 +42,18 @@ config:
         - ReadWriteOnce
       size: 10Gi
 
+  packagesUpload:
+    # Uploaded packages are exposed by Nebraska at /packages/.
+    path: /mnt/uploaded-packages
+    persistence:
+      enabled: false
+      labels: {}
+      annotations: {}
+      storageClass:
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
+
   # Path to a PEM-encoded CA certificate file to trust for TLS verification
   # (additive to system CAs, supports multiple certs in one file)
   caFile:
@@ -76,14 +88,16 @@ config:
       enterpriseURL:
 
   database:
-    host: ""
-    port: 5432
-    dbname: '{{ .Values.postgresql.auth.database }}'
-    username: '{{ .Values.postgresql.auth.username }}'
+    # Navicat URI equivalent:
+    # navicat://conn.mysql?Conn.Host=10.111.12.113&Conn.Name=mac_mini_pg_your_password&Conn.Port=32945&Conn.UseHTTP=false&Conn.UseSSH=false&Conn.UseSSL=false&Conn.UseSocketFile=false&Conn.Username=root
+    host: 10.111.12.113
+    port: 32945
+    dbname: nebraska
+    username: root
     password: ""
-    sslMode: ""
+    sslMode: disable
     passwordExistingSecret:
-      enabled: true
+      enabled: false
       name: '{{ .Release.Name }}-postgresql'
       key: postgres-password
 

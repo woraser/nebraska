@@ -1,11 +1,4 @@
 import { InlineIcon } from '@iconify/react';
-import { Box } from '@mui/material';
-import Collapse from '@mui/material/Collapse';
-import IconButton from '@mui/material/IconButton';
-import Link from '@mui/material/Link';
-import { styled } from '@mui/material/styles';
-import TableCell from '@mui/material/TableCell';
-import TableRow from '@mui/material/TableRow';
 import React, { PropsWithChildren } from 'react';
 import { Link as RouterLink } from 'react-router';
 import semver from 'semver';
@@ -13,6 +6,13 @@ import _ from 'underscore';
 
 import API from '../../api/API';
 import { Instance } from '../../api/apiDataTypes';
+import { Box } from '../../compat/antd-mui';
+import Collapse from '../../compat/antd-mui/Collapse';
+import IconButton from '../../compat/antd-mui/IconButton';
+import Link from '../../compat/antd-mui/Link';
+import { styled } from '../../compat/antd-mui/styles';
+import TableCell from '../../compat/antd-mui/TableCell';
+import TableRow from '../../compat/antd-mui/TableRow';
 import { makeLocaleTime } from '../../i18n/dateTime';
 import chevronDown from '../../icons/mdi/chevron-down.json';
 import chevronUp from '../../icons/mdi/chevron-up.json';

@@ -1,8 +1,8 @@
-import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
-import Typography from '@mui/material/Typography';
 import { Area, AreaChart, AreaProps, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts';
 
+import Box from '../../../compat/antd-mui/Box';
+import Paper from '../../../compat/antd-mui/Paper';
+import Typography from '../../../compat/antd-mui/Typography';
 import { getMinuteDifference, makeLocaleTime } from '../../../i18n/dateTime';
 
 export interface Duration {

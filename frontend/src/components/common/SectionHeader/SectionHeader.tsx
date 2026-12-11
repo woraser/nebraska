@@ -1,13 +1,13 @@
-import NavigateNextIcon from '@mui/icons-material/NavigateNext';
-import { Box } from '@mui/material';
-import Breadcrumbs from '@mui/material/Breadcrumbs';
-import Grid from '@mui/material/Grid';
-import Link from '@mui/material/Link';
-import { styled } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router';
 
+import { NavigateNextIcon } from '../../../compat/antd-icons';
+import { Box } from '../../../compat/antd-mui';
+import Breadcrumbs from '../../../compat/antd-mui/Breadcrumbs';
+import Grid from '../../../compat/antd-mui/Grid';
+import Link from '../../../compat/antd-mui/Link';
+import { styled } from '../../../compat/antd-mui/styles';
+import Typography from '../../../compat/antd-mui/Typography';
 import PageTitle from '../PageTitle/PageTitle';
 
 const PREFIX = 'SectionHeader';
@@ -16,7 +16,7 @@ const classes = {
   breadCrumbsItem: `${PREFIX}-breadCrumbsItem`,
 };
 
-const StyledBreadcrumbs = styled(Breadcrumbs)(({ theme }) => ({
+const StyledBreadcrumbs = styled(Breadcrumbs)(({ theme }: { theme: any }) => ({
   [`& .${classes.breadCrumbsItem}`]: {
     '& > a': {
       color: theme.palette.text.secondary,
@@ -44,10 +44,10 @@ export default function SectionHeader(props: SectionHeaderProps) {
         alignItems="center"
         justifyContent="flex-start"
         sx={{
-          padding: theme => theme.spacing(1),
+          padding: (theme: any) => theme.spacing(1),
           flexShrink: 1,
-          marginTop: theme => theme.spacing(1),
-          marginBottom: theme => theme.spacing(1),
+          marginTop: (theme: any) => theme.spacing(1),
+          marginBottom: (theme: any) => theme.spacing(1),
           display: 'inline-block',
         }}
       >

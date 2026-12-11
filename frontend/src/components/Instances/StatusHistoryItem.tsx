@@ -1,9 +1,9 @@
-import { Box } from '@mui/material';
-import TableCell from '@mui/material/TableCell';
-import TableRow from '@mui/material/TableRow';
 import React from 'react';
 
 import { InstanceStatusHistory } from '../../api/apiDataTypes';
+import { Box } from '../../compat/antd-mui';
+import TableCell from '../../compat/antd-mui/TableCell';
+import TableRow from '../../compat/antd-mui/TableRow';
 import { makeLocaleTime } from '../../i18n/dateTime';
 import {
   ERROR_STATUS_CODE,

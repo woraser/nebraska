@@ -86,6 +86,10 @@ spec:
             - "-host-flatcar-packages"
             - "-flatcar-packages-path={{ required "A valid 'packagesPath' is required when hosting Flatcar packages." .Values.config.hostFlatcarPackages.packagesPath }}"
             {{- end }}
+            {{- /* --- Uploaded packages settings --- */}}
+            {{- if .Values.config.packagesUpload.path }}
+            - "-packages-upload-path={{ .Values.config.packagesUpload.path }}"
+            {{- end }}
 
             {{- /* --- Nebraska URL settings ---*/}}
             {{- if .Values.config.hostFlatcarPackages.nebraskaURL }}
@@ -218,11 +222,15 @@ spec:
             # Extra environment variables
             {{- toYaml .Values.extraEnv | nindent 12 }}
             {{- end }}
-          {{- if or .Values.config.hostFlatcarPackages.enabled .Values.extraVolumeMounts }}
+          {{- if or .Values.config.hostFlatcarPackages.enabled .Values.config.packagesUpload.path .Values.extraVolumeMounts }}
           volumeMounts:
             {{- if .Values.config.hostFlatcarPackages.enabled }}
             - mountPath: {{ .Values.config.hostFlatcarPackages.packagesPath }}
               name: packages
+            {{- end }}
+            {{- if .Values.config.packagesUpload.path }}
+            - mountPath: {{ .Values.config.packagesUpload.path }}
+              name: uploaded-packages
             {{- end }}
             {{- with .Values.extraVolumeMounts }}
             {{- tpl (toYaml .) $ | nindent 12 }}
@@ -242,13 +250,22 @@ spec:
           {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-      {{- if or .Values.config.hostFlatcarPackages.enabled .Values.extraVolumes }}
+      {{- if or .Values.config.hostFlatcarPackages.enabled .Values.config.packagesUpload.path .Values.extraVolumes }}
       volumes:
         {{- if .Values.config.hostFlatcarPackages.enabled }}
         - name: packages
           {{- if .Values.config.hostFlatcarPackages.persistence.enabled }}
           persistentVolumeClaim:
             claimName: {{ include "nebraska.fullname" . }}-packages
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        {{- end }}
+        {{- if .Values.config.packagesUpload.path }}
+        - name: uploaded-packages
+          {{- if .Values.config.packagesUpload.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ include "nebraska.fullname" . }}-uploaded-packages
           {{- else }}
           emptyDir: {}
           {{- end }}

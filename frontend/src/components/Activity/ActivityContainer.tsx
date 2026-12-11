@@ -1,12 +1,12 @@
-import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
-import Paper from '@mui/material/Paper';
-import TablePagination from '@mui/material/TablePagination';
 import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import _ from 'underscore';
 
 import { Activity } from '../../api/apiDataTypes';
+import Box from '../../compat/antd-mui/Box';
+import Grid from '../../compat/antd-mui/Grid';
+import Paper from '../../compat/antd-mui/Paper';
+import TablePagination from '../../compat/antd-mui/TablePagination';
 import { activityStore } from '../../stores/Stores';
 import Empty from '../common/EmptyContent';
 import ListHeader from '../common/ListHeader';

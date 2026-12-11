@@ -1,14 +1,14 @@
 import { IconifyIcon } from '@iconify/react';
-import { Theme } from '@mui/material';
-import Box from '@mui/material/Box';
-import Chip from '@mui/material/Chip';
-import Grid from '@mui/material/Grid';
-import { useTheme } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
 import React from 'react';
 import _ from 'underscore';
 
 import { Group } from '../../../api/apiDataTypes';
+import { Theme } from '../../../compat/antd-mui';
+import Box from '../../../compat/antd-mui/Box';
+import Chip from '../../../compat/antd-mui/Chip';
+import Grid from '../../../compat/antd-mui/Grid';
+import { useTheme } from '../../../compat/antd-mui/styles';
+import Typography from '../../../compat/antd-mui/Typography';
 import { makeLocaleTime } from '../../../i18n/dateTime';
 import { groupChartStoreContext } from '../../../stores/Stores';
 import { getInstanceStatus } from '../../../utils/helpers';
@@ -225,7 +225,7 @@ export default function StatusCountTimeline(props: StatusCountTimelineProps) {
             {timelineChartData.data.length > 0 ? (
               selectedEntry !== -1 ? (
                 <React.Fragment>
-                  <Typography component="span">Showing for:</Typography>
+                  <Typography component="span">显示范围：</Typography>
                   &nbsp;
                   <Chip
                     label={getSelectedTime()}
@@ -255,7 +255,7 @@ export default function StatusCountTimeline(props: StatusCountTimelineProps) {
           {timelineChartData.data.length > 0 && (
             <SimpleTable
               emptyMessage="No data to show for this time point."
-              columns={{ status: 'Status', version: 'Version', instances: 'Instances' }}
+              columns={{ status: '状态', version: '版本', instances: '实例' }}
               instances={getInstanceCount(selectedEntry)}
             />
           )}

@@ -2,26 +2,27 @@ import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 
-import activity from './locales/en/activity.json';
-import applications from './locales/en/applications.json';
-import channels from './locales/en/channels.json';
-import common from './locales/en/common.json';
-import frequent from './locales/en/frequent.json';
-import groups from './locales/en/groups.json';
-import header from './locales/en/header.json';
-import instances from './locales/en/instances.json';
-import layouts from './locales/en/layouts.json';
-import missing from './locales/en/missing.json';
-import packages from './locales/en/packages.json';
+i18next.use(LanguageDetector);
+
+import activity from './locales/zh/activity.json';
+import applications from './locales/zh/applications.json';
+import channels from './locales/zh/channels.json';
+import common from './locales/zh/common.json';
+import frequent from './locales/zh/frequent.json';
+import groups from './locales/zh/groups.json';
+import header from './locales/zh/header.json';
+import instances from './locales/zh/instances.json';
+import layouts from './locales/zh/layouts.json';
+import missing from './locales/zh/missing.json';
+import packages from './locales/zh/packages.json';
 
 i18next
   // detect user language https://github.com/i18next/i18next-browser-languageDetector
-  .use(LanguageDetector)
   .use(initReactI18next)
   // i18next options: https://www.i18next.com/overview/configuration-options
   .init({
     resources: {
-      en: {
+      zh: {
         missing,
         activity,
         applications,
@@ -36,8 +37,8 @@ i18next
       },
     },
     debug: import.meta.env.NODE_ENV === 'development',
-    fallbackLng: 'en',
-    supportedLngs: ['en'],
+    fallbackLng: 'zh',
+    supportedLngs: ['zh'],
     // nonExplicitSupportedLngs: true,
     interpolation: {
       escapeValue: false, // not needed for react as it escapes by default
@@ -53,6 +54,9 @@ i18next
   });
 
 // https://www.i18next.com/translation-function/formatting
+void i18next.changeLanguage('zh');
+document.documentElement.lang = 'zh-CN';
+
 i18next.services.formatter?.add('number', (value, lng) => {
   return new Intl.NumberFormat(lng).format(value);
 });

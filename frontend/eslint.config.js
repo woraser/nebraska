@@ -27,6 +27,11 @@ export default tseslint.config({ ignores: ['dist', 'node_modules', 'build', 'sto
     ...reactHooks.configs.recommended.rules,
 
     '@typescript-eslint/no-explicit-any': 'off',
+    '@typescript-eslint/no-unused-vars': ['error', {
+      argsIgnorePattern: '^_',
+      varsIgnorePattern: '^_',
+      destructuredArrayIgnorePattern: '^_',
+    }],
 
     // Import sorting
     'simple-import-sort/imports': [

@@ -1,13 +1,13 @@
-import { Box } from '@mui/material';
-import Grid from '@mui/material/Grid';
-import MuiList from '@mui/material/List';
-import ListSubheader from '@mui/material/ListSubheader';
-import Typography from '@mui/material/Typography';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import _ from 'underscore';
 
 import { Channel } from '../../api/apiDataTypes';
+import { Box } from '../../compat/antd-mui';
+import Grid from '../../compat/antd-mui/Grid';
+import MuiList from '../../compat/antd-mui/List';
+import ListSubheader from '../../compat/antd-mui/ListSubheader';
+import Typography from '../../compat/antd-mui/Typography';
 import { applicationsStore } from '../../stores/Stores';
 import { ARCHES } from '../../utils/helpers';
 import { adminWriteRefusal, InstanceMode, useInstanceMode } from '../../utils/instanceMode';

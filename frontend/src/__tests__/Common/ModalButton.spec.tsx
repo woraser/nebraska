@@ -1,9 +1,9 @@
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { act, fireEvent, render } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
+import { StyledEngineProvider, ThemeProvider } from '../../compat/antd-mui/styles';
 import ModalButton from '../../components/common/ModalButton';
 import { makeStore } from '../../TestHelpers/store';
 import { theme } from '../../TestHelpers/theme';

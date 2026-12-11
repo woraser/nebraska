@@ -99,6 +99,9 @@ type ServerInterface interface {
 	// (POST /api/apps/{appIDorProductID}/packages)
 	CreatePackage(ctx echo.Context, appIDorProductID string) error
 
+	// (POST /api/apps/{appIDorProductID}/packages/upload)
+	UploadPackage(ctx echo.Context, appIDorProductID string) error
+
 	// (DELETE /api/apps/{appIDorProductID}/packages/{packageID})
 	DeletePackage(ctx echo.Context, appIDorProductID string, packageID string) error
 
@@ -1148,6 +1151,28 @@ func (w *ServerInterfaceWrapper) CreatePackage(ctx echo.Context) error {
 	return err
 }
 
+// UploadPackage converts echo context to params.
+func (w *ServerInterfaceWrapper) UploadPackage(ctx echo.Context) error {
+	var err error
+	// ------------- Path parameter "appIDorProductID" -------------
+	var appIDorProductID string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "appIDorProductID", ctx.Param("appIDorProductID"), &appIDorProductID, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("Invalid format for parameter appIDorProductID: %s", err))
+	}
+
+	ctx.Set(OidcBearerAuthScopes, []string{})
+
+	ctx.Set(OidcCookieAuthScopes, []string{})
+
+	ctx.Set(GithubCookieAuthScopes, []string{})
+
+	// Invoke the callback with all the unmarshaled arguments
+	err = w.Handler.UploadPackage(ctx, appIDorProductID)
+	return err
+}
+
 // DeletePackage converts echo context to params.
 func (w *ServerInterfaceWrapper) DeletePackage(ctx echo.Context) error {
 	var err error
@@ -1537,6 +1562,7 @@ func RegisterHandlersWithBaseURL(router EchoRouter, si ServerInterface, baseURL 
 	router.GET(baseURL+"/api/apps/:appIDorProductID/groups/:groupID/version_timeline", wrapper.GetGroupVersionTimeline)
 	router.GET(baseURL+"/api/apps/:appIDorProductID/packages", wrapper.PaginatePackages)
 	router.POST(baseURL+"/api/apps/:appIDorProductID/packages", wrapper.CreatePackage)
+	router.POST(baseURL+"/api/apps/:appIDorProductID/packages/upload", wrapper.UploadPackage)
 	router.DELETE(baseURL+"/api/apps/:appIDorProductID/packages/:packageID", wrapper.DeletePackage)
 	router.GET(baseURL+"/api/apps/:appIDorProductID/packages/:packageID", wrapper.GetPackage)
 	router.PUT(baseURL+"/api/apps/:appIDorProductID/packages/:packageID", wrapper.UpdatePackage)

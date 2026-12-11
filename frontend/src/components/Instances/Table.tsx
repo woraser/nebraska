@@ -1,16 +1,16 @@
 import { Icon } from '@iconify/react';
-import { IconButton } from '@mui/material';
-import MuiTable from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import semver from 'semver';
 import _ from 'underscore';
 
 import { Channel, Instance } from '../../api/apiDataTypes';
+import { IconButton } from '../../compat/antd-mui';
+import MuiTable from '../../compat/antd-mui/Table';
+import TableBody from '../../compat/antd-mui/TableBody';
+import TableCell from '../../compat/antd-mui/TableCell';
+import TableHead from '../../compat/antd-mui/TableHead';
+import TableRow from '../../compat/antd-mui/TableRow';
 import menuDown from '../../icons/mdi/menu-down.json';
 import menuSwap from '../../icons/mdi/menu-swap.json';
 import menuUp from '../../icons/mdi/menu-up.json';

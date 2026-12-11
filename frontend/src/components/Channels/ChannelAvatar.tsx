@@ -1,4 +1,4 @@
-import Avatar from '@mui/material/Avatar';
+import Avatar from '../../compat/antd-mui/Avatar';
 
 export interface ChannelAvatarProps {
   backgroundColor?: string;
@@ -18,7 +18,7 @@ export default function ChannelAvatar({
       sx={{
         color: 'rgb(15 15 15)',
         display: 'inline-flex',
-        backgroundColor: theme => backgroundColor ?? color ?? theme.palette.secondary.main,
+        backgroundColor: (theme: any) => backgroundColor ?? color ?? theme.palette.secondary.main,
         width: size,
         height: size,
       }}

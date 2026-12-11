@@ -1,5 +1,6 @@
-import { styled } from '@mui/material/styles';
 import React from 'react';
+
+import { styled } from '../../../compat/antd-mui/styles';
 
 const PREFIX = 'Label';
 

@@ -1,7 +1,7 @@
-import Grid from '@mui/material/Grid';
 import React from 'react';
 
 import { Channel } from '../../api/apiDataTypes';
+import Grid from '../../compat/antd-mui/Grid';
 import ChannelItem from '../Channels/ChannelItem';
 
 function ApplicationItemChannelsList(props: { channels?: Channel[] }) {

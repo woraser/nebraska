@@ -1,5 +1,4 @@
-import { Box } from '@mui/material';
-
+import { Box } from '../compat/antd-mui';
 import { useSelector } from '../stores/redux/hooks';
 
 function Footer() {
@@ -7,7 +6,7 @@ function Footer() {
 
   return (
     <Box mt={1} color="text.secondary">
-      {`${title || 'Nebraska'} ${nebraska_version}`}
+      {`${title || 'Nebraska 更新管理'} ${nebraska_version}`}
     </Box>
   );
 }

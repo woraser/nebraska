@@ -1,9 +1,9 @@
-import Grid from '@mui/material/Grid';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router';
 import _ from 'underscore';
 
+import Grid from '../../../compat/antd-mui/Grid';
 import { applicationsStore } from '../../../stores/Stores';
 import ChannelList from '../../Channels/ChannelList';
 import SectionHeader from '../../common/SectionHeader/SectionHeader';

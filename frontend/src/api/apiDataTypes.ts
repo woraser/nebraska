@@ -88,6 +88,19 @@ export interface FlatcarAction {
 
 export type Packages = { totalCount: number; items: Package[] };
 
+export interface PackageUploadMetadata {
+  filename: string;
+  stored_filename: string;
+  url: string;
+  size: string;
+  sha1_hash: string;
+  sha256_base64: string;
+  sha256_hex: string;
+  version: string;
+  arch: number;
+  type: number;
+}
+
 export interface Application {
   id: string;
   name: string;

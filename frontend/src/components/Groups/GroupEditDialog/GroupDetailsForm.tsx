@@ -1,9 +1,16 @@
-import { FormControl, Grid, InputLabel, MenuItem, Select, SelectChangeEvent } from '@mui/material';
 import { Field } from 'formik';
-import { TextField } from 'formik-mui';
 import { useTranslation } from 'react-i18next';
 
 import { Channel } from '../../../api/apiDataTypes';
+import {
+  FormControl,
+  Grid,
+  InputLabel,
+  MenuItem,
+  Select,
+  SelectChangeEvent,
+} from '../../../compat/antd-mui';
+import { TextField } from '../../../compat/formik-mui';
 import { ARCHES } from '../../../utils/helpers';
 
 export interface GroupDetailsFormProps {
@@ -25,7 +32,7 @@ export default function GroupDetailsForm(props: GroupDetailsFormProps) {
             component={TextField}
             variant="standard"
             margin="dense"
-            label="Name"
+            label="名称"
             required
             fullWidth
             value={values.name}

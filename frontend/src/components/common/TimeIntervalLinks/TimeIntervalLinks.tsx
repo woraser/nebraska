@@ -1,8 +1,8 @@
-import { Box, Grid, Link, Typography } from '@mui/material';
-import { styled } from '@mui/material/styles';
 import React from 'react';
 
 import API from '../../../api/API';
+import { Box, Grid, Link, Typography } from '../../../compat/antd-mui';
+import { styled } from '../../../compat/antd-mui/styles';
 import { timeIntervalsDefault } from '../../../utils/helpers';
 
 const PREFIX = 'TimeIntervalLinks';

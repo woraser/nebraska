@@ -1,7 +1,7 @@
-import { styled } from '@mui/material/styles';
-import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
+import { styled } from '../../../compat/antd-mui/styles';
+import Tooltip, { tooltipClasses } from '../../../compat/antd-mui/Tooltip';
 
-const LightTooltip = styled(Tooltip)(({ theme }) => ({
+const LightTooltip = styled(Tooltip)(({ theme }: { theme: any }) => ({
   [`& .${tooltipClasses.tooltip}`]: {
     backgroundColor: '#fff',
     color: 'rgba(0, 0, 0, 0.87)',

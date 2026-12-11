@@ -1,6 +1,7 @@
-import MuiListItem from '@mui/material/ListItem';
-import { styled } from '@mui/material/styles';
 import React from 'react';
+
+import MuiListItem from '../../../compat/antd-mui/ListItem';
+import { styled } from '../../../compat/antd-mui/styles';
 
 const PREFIX = 'ListItem';
 

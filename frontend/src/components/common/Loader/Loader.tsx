@@ -1,6 +1,6 @@
-import Box from '@mui/material/Box';
-import CircularProgress from '@mui/material/CircularProgress';
-import { styled } from '@mui/material/styles';
+import Box from '../../../compat/antd-mui/Box';
+import CircularProgress from '../../../compat/antd-mui/CircularProgress';
+import { styled } from '../../../compat/antd-mui/styles';
 const PREFIX = 'Loader';
 
 const classes = {
@@ -16,7 +16,7 @@ const StyledBox = styled(Box)({
 
 export default function Loader(props: { noContainer?: boolean }) {
   const { noContainer = false, ...other } = props;
-  const progress = <CircularProgress aria-label="Loading" {...other} />;
+  const progress = <CircularProgress aria-label="加载中" {...other} />;
 
   if (noContainer) return progress;
 

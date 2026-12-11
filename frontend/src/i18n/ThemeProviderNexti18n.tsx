@@ -1,12 +1,8 @@
-import { deDE, enUS, esES, hiIN, ptPT } from '@mui/material/locale';
-import { createTheme, StyledEngineProvider, Theme, ThemeProvider } from '@mui/material/styles';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-declare module '@mui/material/styles' {
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-  interface DefaultTheme extends Theme {}
-}
+import { deDE, enUS, esES, hiIN, ptPT } from '../compat/antd-mui/locale';
+import { createTheme, StyledEngineProvider, Theme, ThemeProvider } from '../compat/antd-mui/styles';
 
 function getLocale(locale: string): typeof enUS {
   const LOCALES = {

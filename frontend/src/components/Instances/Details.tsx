@@ -1,26 +1,5 @@
 import { InlineIcon } from '@iconify/react';
-import Box from '@mui/material/Box';
-import Button, { ButtonProps } from '@mui/material/Button';
-import Collapse from '@mui/material/Collapse';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import Divider from '@mui/material/Divider';
-import Grid from '@mui/material/Grid';
-import Link from '@mui/material/Link';
-import Paper from '@mui/material/Paper';
-import { styled } from '@mui/material/styles';
-import { useTheme } from '@mui/material/styles';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Typography from '@mui/material/Typography';
 import { Field, Form, Formik, FormikHelpers, FormikProps } from 'formik';
-import { TextField } from 'formik-mui';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router';
@@ -28,6 +7,27 @@ import * as Yup from 'yup';
 
 import API from '../../api/API';
 import { Application, Group, Instance, InstanceStatusHistory } from '../../api/apiDataTypes';
+import Box from '../../compat/antd-mui/Box';
+import Button, { ButtonProps } from '../../compat/antd-mui/Button';
+import Collapse from '../../compat/antd-mui/Collapse';
+import Dialog from '../../compat/antd-mui/Dialog';
+import DialogActions from '../../compat/antd-mui/DialogActions';
+import DialogContent from '../../compat/antd-mui/DialogContent';
+import DialogContentText from '../../compat/antd-mui/DialogContentText';
+import DialogTitle from '../../compat/antd-mui/DialogTitle';
+import Divider from '../../compat/antd-mui/Divider';
+import Grid from '../../compat/antd-mui/Grid';
+import Link from '../../compat/antd-mui/Link';
+import Paper from '../../compat/antd-mui/Paper';
+import { styled } from '../../compat/antd-mui/styles';
+import { useTheme } from '../../compat/antd-mui/styles';
+import Table from '../../compat/antd-mui/Table';
+import TableBody from '../../compat/antd-mui/TableBody';
+import TableCell from '../../compat/antd-mui/TableCell';
+import TableHead from '../../compat/antd-mui/TableHead';
+import TableRow from '../../compat/antd-mui/TableRow';
+import Typography from '../../compat/antd-mui/Typography';
+import { TextField } from '../../compat/formik-mui';
 import { makeLocaleTime } from '../../i18n/dateTime';
 import chevronDown from '../../icons/mdi/chevron-down.json';
 import chevronUp from '../../icons/mdi/chevron-up.json';
@@ -53,7 +53,7 @@ const classes = {
   link: `${PREFIX}-link`,
 };
 
-const StyledPaper = styled(Paper)(({ theme }) => ({
+const StyledPaper = styled(Paper)(({ theme }: { theme: any }) => ({
   [`& .${classes.timelineContainer}`]: {
     maxHeight: '700px',
     overflow: 'auto',
@@ -166,7 +166,7 @@ function StatusRow(props: StatusRow) {
           <Collapse in={!collapsed}>
             <Typography
               sx={{
-                padding: theme => theme.spacing(2),
+                padding: (theme: any) => theme.spacing(2),
               }}
             >
               {status.explanation}

@@ -1,9 +1,9 @@
-import { styled } from '@mui/material/styles';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import _ from 'underscore';
 
 import { InstanceStatusHistory } from '../../api/apiDataTypes';
+import { styled } from '../../compat/antd-mui/styles';
 import Empty from '../common/EmptyContent';
 import StatusHistoryList from './StatusHistoryList';
 

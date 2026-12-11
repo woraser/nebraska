@@ -1,10 +1,10 @@
-import MuiList from '@mui/material/List';
-import Paper from '@mui/material/Paper';
 import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import _ from 'underscore';
 
 import { Channel, Group } from '../../api/apiDataTypes';
+import MuiList from '../../compat/antd-mui/List';
+import Paper from '../../compat/antd-mui/Paper';
 import { applicationsStore } from '../../stores/Stores';
 import { adminWriteRefusal, useInstanceMode } from '../../utils/instanceMode';
 import Empty from '../common/EmptyContent';
@@ -91,7 +91,7 @@ function GroupList({ appID }: GroupListProps) {
   return (
     <>
       <ListHeader
-        title="Groups"
+        title="分组"
         actions={[
           <ModalButton
             modalToOpen="AddGroupModal"

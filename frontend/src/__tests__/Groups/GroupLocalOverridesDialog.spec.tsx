@@ -11,10 +11,10 @@ vi.mock('../../stores/Stores', () => ({
 
 import '../../i18n/config.ts';
 
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { Group } from '../../api/apiDataTypes';
+import { StyledEngineProvider, ThemeProvider } from '../../compat/antd-mui/styles';
 import GroupLocalOverridesDialog, {
   initialLocalOverridesValues,
   localOverridesPatch,

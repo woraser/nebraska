@@ -1,10 +1,10 @@
-import { List } from '@mui/material';
-import Paper from '@mui/material/Paper';
 import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import _ from 'underscore';
 
 import { Application } from '../../api/apiDataTypes';
+import { List } from '../../compat/antd-mui';
+import Paper from '../../compat/antd-mui/Paper';
 import { applicationsStore } from '../../stores/Stores';
 import { adminWriteRefusal, InstanceMode, useInstanceMode } from '../../utils/instanceMode';
 import Empty from '../common/EmptyContent';

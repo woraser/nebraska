@@ -1,17 +1,9 @@
-import { green } from '@mui/material/colors';
-import { createTheme, Theme } from '@mui/material/styles';
 import React from 'react';
 
-const DISABLE_BROWSER_THEME_PREF = true;
+import { green } from '../compat/antd-mui/colors';
+import { createTheme, Theme } from '../compat/antd-mui/styles';
 
-declare module '@mui/material/styles' {
-  interface Palette {
-    titleColor: '#000000';
-    lightSilverShade: '#F0F0F0';
-    greyShadeColor: '#474747';
-    sapphireColor: '#061751';
-  }
-}
+const DISABLE_BROWSER_THEME_PREF = true;
 
 const lightTheme = createTheme({
   components: {

@@ -1,11 +1,3 @@
-import CheckIcon from '@mui/icons-material/Check';
-import CloseIcon from '@mui/icons-material/Close';
-import { Divider } from '@mui/material';
-import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
-import Paper from '@mui/material/Paper';
-import { styled } from '@mui/material/styles';
-import { useTheme } from '@mui/material/styles';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
@@ -13,6 +5,14 @@ import _ from 'underscore';
 
 import API from '../../api/API';
 import { Application, Group } from '../../api/apiDataTypes';
+import { CheckIcon } from '../../compat/antd-icons';
+import { CloseIcon } from '../../compat/antd-icons';
+import { Divider } from '../../compat/antd-mui';
+import Box from '../../compat/antd-mui/Box';
+import Grid from '../../compat/antd-mui/Grid';
+import Paper from '../../compat/antd-mui/Paper';
+import { styled } from '../../compat/antd-mui/styles';
+import { useTheme } from '../../compat/antd-mui/styles';
 import { applicationsStore } from '../../stores/Stores';
 import { defaultTimeInterval, timeIntervalsDefault } from '../../utils/helpers';
 import { adminWriteRefusal, hasLocalOverrides, useInstanceMode } from '../../utils/instanceMode';
@@ -34,7 +34,7 @@ const classes = {
   success: `${PREFIX}-success`,
 };
 
-const StyledPaper = styled(Paper)(({ theme }) => ({
+const StyledPaper = styled(Paper)(({ theme }: { theme: any }) => ({
   [`& .${classes.link}`]: {
     fontSize: '1rem',
   },

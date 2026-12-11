@@ -1,10 +1,10 @@
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
+import Box from '../../../compat/antd-mui/Box';
+import Button from '../../../compat/antd-mui/Button';
+import Grid from '../../../compat/antd-mui/Grid';
+import Typography from '../../../compat/antd-mui/Typography';
 import SectionPaper from '../../common/SectionPaper';
 
 export default function AuthErrorLayout() {

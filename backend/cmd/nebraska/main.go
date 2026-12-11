@@ -9,6 +9,7 @@ import (
 	"github.com/flatcar/nebraska/backend/pkg/api/admin"
 	"github.com/flatcar/nebraska/backend/pkg/api/runtime"
 	"github.com/flatcar/nebraska/backend/pkg/config"
+	"github.com/flatcar/nebraska/backend/pkg/envfile"
 	"github.com/flatcar/nebraska/backend/pkg/logger"
 	"github.com/flatcar/nebraska/backend/pkg/metrics"
 	"github.com/flatcar/nebraska/backend/pkg/server"
@@ -19,6 +20,10 @@ import (
 var l = logger.New("main")
 
 func main() {
+	if err := envfile.LoadAuto(); err != nil {
+		l.Fatal().Err(err).Msg("Failed to load optional env file")
+	}
+
 	// config parse
 	conf, err := config.Parse()
 	if err != nil {

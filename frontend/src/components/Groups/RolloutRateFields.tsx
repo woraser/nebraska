@@ -1,3 +1,6 @@
+import { Field, useFormikContext } from 'formik';
+import { useTranslation } from 'react-i18next';
+
 import {
   Box,
   FormControlLabel,
@@ -6,10 +9,8 @@ import {
   Radio,
   RadioGroup,
   Typography,
-} from '@mui/material';
-import { Field, useFormikContext } from 'formik';
-import { TextField } from 'formik-mui';
-import { useTranslation } from 'react-i18next';
+} from '../../compat/antd-mui';
+import { TextField } from '../../compat/formik-mui';
 
 export const TIME_UNITS = ['hours', 'minutes', 'days'];
 

@@ -1,10 +1,10 @@
-import ScheduleIcon from '@mui/icons-material/Schedule';
-import { Box, Divider, Typography } from '@mui/material';
-import Grid from '@mui/material/Grid';
-import { styled } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
 
 import { Group } from '../../api/apiDataTypes';
+import { ScheduleIcon } from '../../compat/antd-icons';
+import { Box, Divider, Typography } from '../../compat/antd-mui';
+import Grid from '../../compat/antd-mui/Grid';
+import { styled } from '../../compat/antd-mui/styles';
 import { applicationsStore } from '../../stores/Stores';
 import { CardFeatureLabel, CardHeader, CardLabel } from '../common/Card/Card';
 import ListItem from '../common/ListItem';

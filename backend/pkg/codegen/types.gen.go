@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/flatcar/nebraska/backend/pkg/api/types"
+	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
 const (
@@ -364,6 +365,20 @@ type UpdateInstanceConfig struct {
 	Alias string `json:"alias"`
 }
 
+// UploadedPackageMetadata defines model for uploadedPackageMetadata.
+type UploadedPackageMetadata struct {
+	Arch           int    `json:"arch"`
+	Filename       string `json:"filename"`
+	Sha1Hash       string `json:"sha1_hash"`
+	Sha256Base64   string `json:"sha256_base64"`
+	Sha256Hex      string `json:"sha256_hex"`
+	Size           string `json:"size"`
+	StoredFilename string `json:"stored_filename"`
+	Type           int    `json:"type"`
+	Url            string `json:"url"`
+	Version        string `json:"version"`
+}
+
 // VersionBreakdownEntry defines model for versionBreakdownEntry.
 type VersionBreakdownEntry struct {
 	Instances  *int    `json:"instances,omitempty"`
@@ -453,6 +468,11 @@ type PaginatePackagesParams struct {
 	SearchVersion *string `form:"searchVersion,omitempty" json:"searchVersion,omitempty"`
 }
 
+// UploadPackageMultipartBody defines parameters for UploadPackage.
+type UploadPackageMultipartBody struct {
+	File openapi_types.File `json:"file"`
+}
+
 // PaginateChannelFloorsParams defines parameters for PaginateChannelFloors.
 type PaginateChannelFloorsParams struct {
 	Page    *int `form:"page,omitempty" json:"page,omitempty"`
@@ -494,6 +514,9 @@ type UpdateGroupLocalOverridesJSONRequestBody = GroupLocalOverridesPatch
 
 // CreatePackageJSONRequestBody defines body for CreatePackage for application/json ContentType.
 type CreatePackageJSONRequestBody = PackageConfig
+
+// UploadPackageMultipartRequestBody defines body for UploadPackage for multipart/form-data ContentType.
+type UploadPackageMultipartRequestBody UploadPackageMultipartBody
 
 // UpdatePackageJSONRequestBody defines body for UpdatePackage for application/json ContentType.
 type UpdatePackageJSONRequestBody = PackageConfig

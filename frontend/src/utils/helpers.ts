@@ -1,13 +1,13 @@
-import { Color, Theme } from '@mui/material';
-import { amber } from '@mui/material/colors';
-import { deepOrange } from '@mui/material/colors';
-import { lime } from '@mui/material/colors';
-import { orange } from '@mui/material/colors';
-import { red } from '@mui/material/colors';
 import React from 'react';
 
 import API from '../api/API';
 import { Channel, Group, VersionBreakdownEntry } from '../api/apiDataTypes';
+import { Color, Theme } from '../compat/antd-mui';
+import { amber } from '../compat/antd-mui/colors';
+import { deepOrange } from '../compat/antd-mui/colors';
+import { lime } from '../compat/antd-mui/colors';
+import { orange } from '../compat/antd-mui/colors';
+import { red } from '../compat/antd-mui/colors';
 
 // Groups allowing this many updates per period or more are not rate limited.
 // Needs to match maxParallelUpdates in backend/pkg/api/runtime/updates.go.
@@ -80,7 +80,6 @@ function makeColors() {
     // We choose the shades beyond 300 because they should not be too
     // light (in order to improve contrast).
     for (let i = 3; i <= 9; i += 2) {
-      //@ts-expect-error as missing types
       colors.push(color[i * 100]);
     }
   });

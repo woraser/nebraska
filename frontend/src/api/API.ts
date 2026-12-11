@@ -15,6 +15,7 @@ import {
   Instances,
   InstanceStatusHistory,
   Package,
+  PackageUploadMetadata,
   VersionBreakdownEntry,
 } from './apiDataTypes';
 
@@ -181,6 +182,25 @@ export default class API {
       `${BASE_URL}/apps/${packageData.application_id}/packages`,
       JSON.stringify(packageData)
     );
+  }
+
+  static async uploadPackageFile(
+    applicationID: string,
+    file: File
+  ): Promise<PackageUploadMetadata> {
+    const { headers } = this.getAuthHeaders();
+    const body = new FormData();
+    body.append('file', file);
+
+    const response = await fetch(`${BASE_URL}/apps/${applicationID}/packages/upload`, {
+      method: 'POST',
+      headers,
+      body,
+    });
+    if (!response.ok) {
+      throw response;
+    }
+    return await response.json();
   }
 
   static updatePackage(packageData: Partial<Package>): Promise<Package> {

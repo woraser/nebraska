@@ -1,8 +1,9 @@
-import { Box } from '@mui/material';
-import Grid from '@mui/material/Grid';
-import { styled } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
 import React from 'react';
+
+import { Box } from '../../../compat/antd-mui';
+import Grid from '../../../compat/antd-mui/Grid';
+import { styled } from '../../../compat/antd-mui/styles';
+import Typography from '../../../compat/antd-mui/Typography';
 
 const PREFIX = 'ListHeader';
 

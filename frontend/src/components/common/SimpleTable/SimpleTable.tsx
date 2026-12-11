@@ -1,13 +1,13 @@
 import { InlineIcon } from '@iconify/react';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableHead from '@mui/material/TableHead';
-import TablePagination from '@mui/material/TablePagination';
-import TableRow from '@mui/material/TableRow';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import Table from '../../../compat/antd-mui/Table';
+import TableBody from '../../../compat/antd-mui/TableBody';
+import TableCell from '../../../compat/antd-mui/TableCell';
+import TableHead from '../../../compat/antd-mui/TableHead';
+import TablePagination from '../../../compat/antd-mui/TablePagination';
+import TableRow from '../../../compat/antd-mui/TableRow';
 import squareIcon from '../../../icons/mdi/square.json';
 import Empty from '../EmptyContent/EmptyContent';
 

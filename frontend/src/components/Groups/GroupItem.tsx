@@ -1,6 +1,3 @@
-import ScheduleIcon from '@mui/icons-material/Schedule';
-import { Box, Divider, Typography } from '@mui/material';
-import Grid from '@mui/material/Grid';
 import { TFunction } from 'i18next';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +5,9 @@ import _ from 'underscore';
 
 import API from '../../api/API';
 import { Group, VersionBreakdownEntry } from '../../api/apiDataTypes';
+import { ScheduleIcon } from '../../compat/antd-icons';
+import { Box, Divider, Typography } from '../../compat/antd-mui';
+import Grid from '../../compat/antd-mui/Grid';
 import { applicationsStore } from '../../stores/Stores';
 import { effectivePolicy, isOverridden, isPausedHere } from '../../utils/groupPolicy';
 import { MAX_UPDATES_PER_TIME_PERIOD, useGroupVersionBreakdown } from '../../utils/helpers';

@@ -1,8 +1,8 @@
-import AddIcon from '@mui/icons-material/Add';
-import { IconButton, Tooltip } from '@mui/material';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AddIcon } from '../../../compat/antd-icons';
+import { IconButton, Tooltip } from '../../../compat/antd-mui';
 import ApplicationEdit from '../../Applications/ApplicationEdit';
 import ChannelEdit from '../../Channels/ChannelEdit';
 import GroupEditDialog from '../../Groups/GroupEditDialog/GroupEditDialog';
@@ -64,7 +64,7 @@ function ModalButton(props: ModalButtonProps) {
       <AddIcon
         fontSize="large"
         sx={{
-          color: theme =>
+          color: (theme: any) =>
             props.disabledReason ? theme.palette.action.disabled : theme.palette.titleColor,
         }}
       />

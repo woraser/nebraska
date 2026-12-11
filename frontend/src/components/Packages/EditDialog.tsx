@@ -1,28 +1,30 @@
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Checkbox from '@mui/material/Checkbox';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import FormControl from '@mui/material/FormControl';
-import FormHelperText from '@mui/material/FormHelperText';
-import Grid from '@mui/material/Grid';
-import InputLabel from '@mui/material/InputLabel';
-import ListItemText from '@mui/material/ListItemText';
-import MenuItem from '@mui/material/MenuItem';
-import MuiSelect, { SelectChangeEvent } from '@mui/material/Select';
-import { styled } from '@mui/material/styles';
-import MuiTextField from '@mui/material/TextField';
+import { UploadOutlined } from '@ant-design/icons';
+import { Alert, Upload } from 'antd';
 import { Field, Form, Formik, FormikHelpers, FormikProps } from 'formik';
-import { Select, TextField } from 'formik-mui';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import * as Yup from 'yup';
 
 import API from '../../api/API';
-import { Channel, File, Package } from '../../api/apiDataTypes';
+import { Channel, File as PackageFile, Package } from '../../api/apiDataTypes';
+import Box from '../../compat/antd-mui/Box';
+import Button from '../../compat/antd-mui/Button';
+import Checkbox from '../../compat/antd-mui/Checkbox';
+import Dialog from '../../compat/antd-mui/Dialog';
+import DialogActions from '../../compat/antd-mui/DialogActions';
+import DialogContent from '../../compat/antd-mui/DialogContent';
+import DialogContentText from '../../compat/antd-mui/DialogContentText';
+import DialogTitle from '../../compat/antd-mui/DialogTitle';
+import FormControl from '../../compat/antd-mui/FormControl';
+import FormHelperText from '../../compat/antd-mui/FormHelperText';
+import Grid from '../../compat/antd-mui/Grid';
+import InputLabel from '../../compat/antd-mui/InputLabel';
+import ListItemText from '../../compat/antd-mui/ListItemText';
+import MenuItem from '../../compat/antd-mui/MenuItem';
+import MuiSelect, { SelectChangeEvent } from '../../compat/antd-mui/Select';
+import { styled } from '../../compat/antd-mui/styles';
+import MuiTextField from '../../compat/antd-mui/TextField';
+import { Select, TextField } from '../../compat/formik-mui';
 import { applicationsStore } from '../../stores/Stores';
 import { ARCHES } from '../../utils/helpers';
 import { REGEX_SEMVER } from '../../utils/regex';
@@ -58,7 +60,7 @@ interface PackageFormValues {
   hash: string;
   flatcarHash?: string;
   channelsBlacklist: string[];
-  filesList: File[];
+  filesList: PackageFile[];
 }
 
 interface FormStatus {
@@ -89,6 +91,17 @@ function EditDialog(props: EditDialogProps) {
   const [floorReason, setFloorReason] = React.useState<string>('');
   const [loadingFloors, setLoadingFloors] = React.useState(false);
   const [initialFloorChannels, setInitialFloorChannels] = React.useState<string[]>([]);
+  const [isUploading, setIsUploading] = React.useState(false);
+  const [uploadStatus, setUploadStatus] = React.useState<null | {
+    type: 'success' | 'error' | 'info';
+    message: string;
+  }>(null);
+
+  React.useEffect(() => {
+    if (!props.show) {
+      setUploadStatus(null);
+    }
+  }, [props.show]);
 
   React.useEffect(() => {
     if (!isCreation && props.data.package?.id && props.data.appID && props.show) {
@@ -222,9 +235,7 @@ function EditDialog(props: EditDialogProps) {
       .catch(() => {
         actions.setSubmitting(false);
         actions.setStatus({
-          statusMessage: t(
-            'packages|Something went wrong, or the version you are trying to add already exists for the arch and package type. Check the form or try again later...'
-          ),
+          statusMessage: t('common|generic_error'),
         });
       });
   }
@@ -242,6 +253,41 @@ function EditDialog(props: EditDialogProps) {
     status?: FormStatus;
   }) {
     const channels = props.data.channels ? props.data.channels : [];
+
+    async function handlePackageUpload(file: File) {
+      if (!props.data.appID || isUploading) {
+        return;
+      }
+      setIsUploading(true);
+      setUploadStatus(null);
+      try {
+        const metadata = await API.uploadPackageFile(props.data.appID, file);
+        setValues(previous => ({
+          ...previous,
+          url: metadata.url,
+          filename: metadata.filename,
+          description: previous.description || metadata.filename,
+          version: previous.version || metadata.version,
+          size: metadata.size,
+          hash: metadata.sha1_hash,
+          flatcarHash: metadata.sha256_base64,
+        }));
+        setArch(metadata.arch);
+        if (metadata.type) {
+          setPackageType(metadata.type);
+        }
+        setUploadStatus({ type: 'success', message: t('packages|upload_success') });
+      } catch (error) {
+        const tooLarge = error instanceof Response && error.status === 413;
+        setUploadStatus({
+          type: 'error',
+          message: tooLarge ? t('packages|upload_too_large') : t('packages|upload_failed'),
+        });
+      } finally {
+        setIsUploading(false);
+      }
+    }
+
     return (
       <Form data-testid="package-edit-form">
         <DialogContent>
@@ -251,7 +297,7 @@ function EditDialog(props: EditDialogProps) {
           <Grid container justifyContent="space-between">
             <Grid>
               <FormControl margin="dense" className={classes.topSelect}>
-                <InputLabel variant="standard">Type</InputLabel>
+                <InputLabel variant="standard">类型</InputLabel>
                 <MuiSelect
                   variant="standard"
                   value={packageType}
@@ -288,6 +334,36 @@ function EditDialog(props: EditDialogProps) {
               </FormControl>
             </Grid>
           </Grid>
+          {isCreation && (
+            <Box mt={2}>
+              <Upload.Dragger
+                name="file"
+                multiple={false}
+                disabled={isUploading}
+                showUploadList={false}
+                beforeUpload={file => {
+                  void handlePackageUpload(file as File);
+                  return false;
+                }}
+              >
+                <p className="ant-upload-drag-icon">
+                  <UploadOutlined />
+                </p>
+                <p className="ant-upload-text">
+                  {isUploading ? t('packages|uploading') : t('packages|upload_package')}
+                </p>
+                <p className="ant-upload-hint">{t('packages|upload_package_hint')}</p>
+              </Upload.Dragger>
+              {uploadStatus && (
+                <Alert
+                  type={uploadStatus.type}
+                  showIcon
+                  message={uploadStatus.message}
+                  style={{ marginTop: 8 }}
+                />
+              )}
+            </Box>
+          )}
           <Box maxHeight="calc(100% - 100px)">
             <Tabs
               tabProps={{ centered: true, variant: 'standard' }}
@@ -387,7 +463,7 @@ function EditDialog(props: EditDialogProps) {
                           name="channelsBlacklist"
                           component={Select}
                           variant="standard"
-                          label="Channels Blacklist"
+                          label="渠道黑名单"
                           multiple
                           // formik-mui's default onClose stores the focused option as a string,
                           // which breaks the multiple value on Escape or Tab.
@@ -425,9 +501,9 @@ function EditDialog(props: EditDialogProps) {
                             })}
                         </Field>
                         <FormHelperText>
-                          Blacklisted channels cannot point to this package.
+                          已加入黑名单的渠道不能指向此软件包。
                           <br />
-                          Showing only channels with the same architecture ({ARCHES[arch]}).
+                          仅显示与当前架构相同的渠道（{ARCHES[arch]}）。
                         </FormHelperText>
                       </FormControl>
                       {!isCreation && (
@@ -441,9 +517,9 @@ function EditDialog(props: EditDialogProps) {
                               labelId="floor-channels-label"
                               multiple
                               value={packageFloorChannels}
-                              aria-label="Select floor channels for this package"
+                              aria-label="选择此软件包的保底渠道"
                               aria-describedby="floor-channels-helper"
-                              onChange={e => {
+                              onChange={(e: any) => {
                                 const newValue = (
                                   typeof e.target.value === 'string'
                                     ? e.target.value.split(',')
@@ -458,7 +534,7 @@ function EditDialog(props: EditDialogProps) {
                               }}
                               renderValue={(selected: string[]) => {
                                 if (selected.length === 0) {
-                                  return <em>None</em>;
+                                  return <em>无</em>;
                                 }
                                 return getChannelsNames(selected).join(', ');
                               }}
@@ -498,10 +574,9 @@ function EditDialog(props: EditDialogProps) {
                                 })}
                             </MuiSelect>
                             <FormHelperText id="floor-channels-helper">
-                              Floor packages are mandatory intermediate versions for specified
-                              channels.
+                              保底包是指定渠道必须按顺序安装的中间版本。
                               <br />
-                              Showing only channels with the same architecture ({ARCHES[arch]}).
+                              仅显示架构为 {ARCHES[arch]} 的渠道。
                             </FormHelperText>
                           </FormControl>
                           <MuiTextField
@@ -511,7 +586,7 @@ function EditDialog(props: EditDialogProps) {
                             type="text"
                             disabled={packageFloorChannels.length === 0}
                             value={floorReason}
-                            aria-label="Floor reason explanation"
+                            aria-label="保底原因说明"
                             aria-describedby="floor-reason-helper"
                             onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                               setFloorReason(e.target.value);
@@ -558,7 +633,7 @@ function EditDialog(props: EditDialogProps) {
     );
   }
 
-  const maxFilenameChars = 100;
+  const maxFilenameChars = 150;
   const maxHashChars = 64;
   const validation: {
     [key: string]: any;

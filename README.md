@@ -34,6 +34,7 @@ To learn more about the Omaha protocol, please refer to the upstream docs [here]
 - Optimized for serving updates to Flatcar Container Linux;
 - Automatically fetch new Flatcar Container Linux updates;
 - Store and serve Flatcar Container Linux payloads (optional);
+- Upload packages manually and serve them from the `/packages/` endpoint;
 - Compatible with any applications that use the Omaha protocol;
 - Define groups, channels, and packages;
 - Control what updates are rolled out for which instance groups, as well as when and how they are updates;
@@ -81,6 +82,10 @@ Nebraska is released under the terms of the [Apache 2.0](http://www.apache.org/l
 ---
 
 ## Community & Project Documentation
+
+- [中文项目说明](README.zh-CN.md) — 中文快速开始、部署与功能索引
+- [中文架构文档](docs/ARCHITECTURE.zh-CN.md) — 系统架构与数据流
+- [中文功能说明](docs/FEATURES.zh-CN.md) — 功能、流程与常见操作
 
 - [Contributing Guidelines](CONTRIBUTING.md) — How to contribute, find issues, and submit pull requests
 - [Code of Conduct](CODE_OF_CONDUCT.md) — Standards for respectful and inclusive community participation

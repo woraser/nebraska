@@ -1,20 +1,21 @@
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogTitle from '@mui/material/DialogTitle';
-import FormControl from '@mui/material/FormControl';
-import Input from '@mui/material/Input';
-import InputLabel, { InputLabelProps } from '@mui/material/InputLabel';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
-import TextField from '@mui/material/TextField';
 import Downshift from 'downshift';
 import moment from 'moment-timezone';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { List } from 'react-window';
+
+import Box from '../../../compat/antd-mui/Box';
+import Button from '../../../compat/antd-mui/Button';
+import Dialog from '../../../compat/antd-mui/Dialog';
+import DialogActions from '../../../compat/antd-mui/DialogActions';
+import DialogContent from '../../../compat/antd-mui/DialogContent';
+import DialogTitle from '../../../compat/antd-mui/DialogTitle';
+import FormControl from '../../../compat/antd-mui/FormControl';
+import Input from '../../../compat/antd-mui/Input';
+import InputLabel, { InputLabelProps } from '../../../compat/antd-mui/InputLabel';
+import ListItemButton from '../../../compat/antd-mui/ListItemButton';
+import ListItemText from '../../../compat/antd-mui/ListItemText';
+import TextField from '../../../compat/antd-mui/TextField';
 
 const suggestions = moment.tz.names().map(timezone => {
   return {
@@ -149,7 +150,7 @@ function LazyList(props: LazyListProps) {
       rowProps={rowProps}
       style={{ height, width }}
       role="listbox"
-      aria-label="Timezone options"
+      aria-label="时区选项"
     />
   );
 }
@@ -202,7 +203,7 @@ export default function TimzonePicker(props: {
         />
       </FormControl>
       <Dialog open={showPicker}>
-        <DialogTitle>Choose a Timezone</DialogTitle>
+        <DialogTitle>选择时区</DialogTitle>
         <DialogContent>
           <Downshift
             id="downshift-options"

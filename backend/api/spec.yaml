@@ -1067,6 +1067,51 @@ paths:
                 $ref: "#/components/schemas/errorResponse"
         "500":
           description: Create package error response
+  /api/apps/{appIDorProductID}/packages/upload:
+    post:
+      description: upload a package file and return calculated package metadata
+      operationId: uploadPackage
+      x-nebraska-node-role: admin
+      security:
+        - oidcBearerAuth: []
+        - oidcCookieAuth: []
+        - githubCookieAuth: []
+      parameters:
+        - in: path
+          name: appIDorProductID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: package file to store locally
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: Upload Package success response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/uploadedPackageMetadata"
+        "400":
+          description: Upload Package bad request response
+        "403":
+          description: Not accepted on this node
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/errorResponse"
+        "500":
+          description: Upload package error response
   /api/apps/{appIDorProductID}/packages/{packageID}:
     get:
       description: get package given its packageID and appID
@@ -1680,6 +1725,61 @@ components:
           $ref: "#/components/schemas/extraFiles"
         labels:
           $ref: "#/components/schemas/packageLabels"
+
+    uploadedPackageMetadata:
+      type: object
+      required:
+        - filename
+        - storedFilename
+        - url
+        - size
+        - sha1Hash
+        - sha256Base64
+        - sha256Hex
+        - version
+        - arch
+        - type
+      properties:
+        filename:
+          type: string
+          x-oapi-codegen-extra-tags:
+            json: "filename"
+        storedFilename:
+          type: string
+          x-oapi-codegen-extra-tags:
+            json: "stored_filename"
+        url:
+          type: string
+          x-oapi-codegen-extra-tags:
+            json: "url"
+        size:
+          type: string
+          x-oapi-codegen-extra-tags:
+            json: "size"
+        sha1Hash:
+          type: string
+          x-oapi-codegen-extra-tags:
+            json: "sha1_hash"
+        sha256Base64:
+          type: string
+          x-oapi-codegen-extra-tags:
+            json: "sha256_base64"
+        sha256Hex:
+          type: string
+          x-oapi-codegen-extra-tags:
+            json: "sha256_hex"
+        version:
+          type: string
+          x-oapi-codegen-extra-tags:
+            json: "version"
+        arch:
+          type: integer
+          x-oapi-codegen-extra-tags:
+            json: "arch"
+        type:
+          type: integer
+          x-oapi-codegen-extra-tags:
+            json: "type"
 
     updateInstanceConfig:
       type: object

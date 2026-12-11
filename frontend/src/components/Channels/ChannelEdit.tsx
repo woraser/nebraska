@@ -1,35 +1,35 @@
-import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import CircularProgress from '@mui/material/CircularProgress';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import FormControl from '@mui/material/FormControl';
-import FormHelperText from '@mui/material/FormHelperText';
-import Grid from '@mui/material/Grid';
-import IconButton from '@mui/material/IconButton';
-import InputLabel from '@mui/material/InputLabel';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemSecondaryAction from '@mui/material/ListItemSecondaryAction';
-import ListItemText from '@mui/material/ListItemText';
-import MenuItem from '@mui/material/MenuItem';
-import MuiSelect, { SelectChangeEvent } from '@mui/material/Select';
-import { styled } from '@mui/material/styles';
-import MuiTextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
 import { Field, Form, Formik, FormikHelpers, FormikProps } from 'formik';
-import { TextField } from 'formik-mui';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import * as Yup from 'yup';
 
 import API from '../../api/API';
 import { Channel, Package } from '../../api/apiDataTypes';
+import { AddIcon } from '../../compat/antd-icons';
+import { DeleteIcon } from '../../compat/antd-icons';
+import Box from '../../compat/antd-mui/Box';
+import Button from '../../compat/antd-mui/Button';
+import CircularProgress from '../../compat/antd-mui/CircularProgress';
+import Dialog from '../../compat/antd-mui/Dialog';
+import DialogActions from '../../compat/antd-mui/DialogActions';
+import DialogContent from '../../compat/antd-mui/DialogContent';
+import DialogContentText from '../../compat/antd-mui/DialogContentText';
+import DialogTitle from '../../compat/antd-mui/DialogTitle';
+import FormControl from '../../compat/antd-mui/FormControl';
+import FormHelperText from '../../compat/antd-mui/FormHelperText';
+import Grid from '../../compat/antd-mui/Grid';
+import IconButton from '../../compat/antd-mui/IconButton';
+import InputLabel from '../../compat/antd-mui/InputLabel';
+import List from '../../compat/antd-mui/List';
+import ListItem from '../../compat/antd-mui/ListItem';
+import ListItemSecondaryAction from '../../compat/antd-mui/ListItemSecondaryAction';
+import ListItemText from '../../compat/antd-mui/ListItemText';
+import MenuItem from '../../compat/antd-mui/MenuItem';
+import MuiSelect, { SelectChangeEvent } from '../../compat/antd-mui/Select';
+import { styled } from '../../compat/antd-mui/styles';
+import MuiTextField from '../../compat/antd-mui/TextField';
+import Typography from '../../compat/antd-mui/Typography';
+import { TextField } from '../../compat/formik-mui';
 import { applicationsStore } from '../../stores/Stores';
 import { ARCHES, cleanSemverVersion } from '../../utils/helpers';
 import AutoCompletePicker from '../common/AutoCompletePicker';
@@ -356,7 +356,7 @@ function ChannelEdit(props: ChannelEditProps) {
             </Grid>
           </Grid>
           <FormControl margin="dense" disabled={!isCreation} fullWidth>
-            <InputLabel variant="standard">Architecture</InputLabel>
+            <InputLabel variant="standard">架构</InputLabel>
             <MuiSelect
               variant="standard"
               value={arch}
@@ -415,7 +415,7 @@ function ChannelEdit(props: ChannelEditProps) {
                   size="small"
                   startIcon={<AddIcon />}
                   onClick={() => setShowAddFloorDialog(true)}
-                  aria-label="Add floor package to this channel"
+                  aria-label="为此渠道添加保底包"
                 >
                   {t('channels|add_floor')}
                 </Button>
@@ -470,7 +470,7 @@ function ChannelEdit(props: ChannelEditProps) {
   const validation = Yup.object().shape({
     name: Yup.string()
       .max(maxChars, t('common|max_length_error', { number: maxChars }))
-      .required('Required'),
+      .required('必填'),
   });
 
   let initialValues: Partial<ChannelFormValues> = {
@@ -550,7 +550,7 @@ function ChannelEdit(props: ChannelEditProps) {
             label={t('channels|floor_reason')}
             value={floorReason}
             onChange={e => setFloorReason(e.target.value)}
-            aria-label="Floor reason explanation"
+            aria-label="保底原因说明"
             aria-describedby="floor-reason-dialog-helper"
             helperText={
               <span id="floor-reason-dialog-helper">{t('channels|floor_reason_help')}</span>

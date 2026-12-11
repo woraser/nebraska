@@ -1,6 +1,3 @@
-import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined';
-import { Box } from '@mui/material';
-import Link from '@mui/material/Link';
 import React from 'react';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +5,9 @@ import { Link as RouterLink } from 'react-router';
 
 import { APIContext } from '../../api/API';
 import { Group } from '../../api/apiDataTypes';
+import { LayersOutlinedIcon } from '../../compat/antd-icons';
+import { Box } from '../../compat/antd-mui';
+import Link from '../../compat/antd-mui/Link';
 import ChannelItem from '../Channels/ChannelItem';
 
 function ApplicationItemGroupItem(props: { group: Group; appName: string }) {

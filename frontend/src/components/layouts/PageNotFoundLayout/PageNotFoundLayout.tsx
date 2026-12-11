@@ -1,7 +1,7 @@
-import { Grid, Typography } from '@mui/material';
 import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { Grid, Typography } from '../../../compat/antd-mui';
 import pageNotFoundGraphic from './404.svg';
 
 export default function PageNotFoundLayout() {
@@ -23,7 +23,7 @@ export default function PageNotFoundLayout() {
         </Typography>
         <Typography variant="h2">
           <Trans t={t} ns="missing" i18nKey="nav_head_back_home">
-            Head back <Link to="/">home</Link>.
+            返回<Link to="/">首页</Link>。
           </Trans>
         </Typography>
       </Grid>

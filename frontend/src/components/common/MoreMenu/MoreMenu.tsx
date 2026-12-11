@@ -1,10 +1,11 @@
-import MoreVertIcon from '@mui/icons-material/MoreVert';
-import IconButton from '@mui/material/IconButton';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import Tooltip from '@mui/material/Tooltip';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { MoreVertIcon } from '../../../compat/antd-icons';
+import IconButton from '../../../compat/antd-mui/IconButton';
+import Menu from '../../../compat/antd-mui/Menu';
+import MenuItem from '../../../compat/antd-mui/MenuItem';
+import Tooltip from '../../../compat/antd-mui/Tooltip';
 
 let menuCount = 0;
 

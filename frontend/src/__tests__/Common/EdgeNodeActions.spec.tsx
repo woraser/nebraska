@@ -17,7 +17,6 @@ vi.mock('../../stores/Stores', () => ({
 
 import '../../i18n/config.ts';
 
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { Provider } from 'react-redux';
@@ -25,6 +24,7 @@ import { MemoryRouter } from 'react-router';
 
 import API from '../../api/API';
 import { Application, Channel, Package } from '../../api/apiDataTypes';
+import { StyledEngineProvider, ThemeProvider } from '../../compat/antd-mui/styles';
 import ApplicationList from '../../components/Applications/ApplicationList';
 import ChannelList from '../../components/Channels/ChannelList';
 import Header from '../../components/Header';

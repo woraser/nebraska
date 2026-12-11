@@ -33,5 +33,11 @@
   "semver_format_prompt": "Use SemVer format (1.0.1)",
   "version": "Version",
   "channel_pointing_to_package": "channel pointing to this package",
-  "valid_name_warning": "Use SemVer format (1.0.1)"
+  "valid_name_warning": "Use SemVer format (1.0.1)",
+  "upload_package": "Upload Package",
+  "upload_package_hint": "Click or drag a file here. The backend will store it and calculate package details.",
+  "uploading": "Uploading…",
+  "upload_success": "Package uploaded and basic details calculated.",
+  "upload_failed": "Package upload failed. Please try again.",
+  "upload_too_large": "Package is too large. The limit is 2 GB."
 }

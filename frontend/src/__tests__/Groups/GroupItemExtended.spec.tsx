@@ -23,13 +23,13 @@ vi.mock('../../components/common/TimeIntervalLinks', () => ({ default: () => nul
 
 import '../../i18n/config.ts';
 
-import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
 
 import API from '../../api/API';
 import { Group } from '../../api/apiDataTypes';
+import { StyledEngineProvider, ThemeProvider } from '../../compat/antd-mui/styles';
 import GroupItemExtended from '../../components/Groups/GroupItemExtended';
 import { makeGroup } from '../../TestHelpers/groups';
 import { makeStore } from '../../TestHelpers/store';

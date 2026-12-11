@@ -1,11 +1,11 @@
-import Box from '@mui/material/Box';
-import MuiList from '@mui/material/List';
-import Paper from '@mui/material/Paper';
-import TablePagination from '@mui/material/TablePagination';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Package } from '../../api/apiDataTypes';
+import Box from '../../compat/antd-mui/Box';
+import MuiList from '../../compat/antd-mui/List';
+import Paper from '../../compat/antd-mui/Paper';
+import TablePagination from '../../compat/antd-mui/TablePagination';
 import { applicationsStore } from '../../stores/Stores';
 import { adminWriteRefusal, useInstanceMode } from '../../utils/instanceMode';
 import Empty from '../common/EmptyContent';
@@ -102,7 +102,7 @@ function List(props: ListProps) {
         <Box padding="1em">
           {!packagesLoading ? (
             application?.packages?.totalCount === 0 ? (
-              <Empty>This application does not have any package yet</Empty>
+              <Empty>该应用还没有软件包</Empty>
             ) : (
               <React.Fragment>
                 <MuiList>

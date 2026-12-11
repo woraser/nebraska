@@ -1,16 +1,16 @@
-import Paper from '@mui/material/Paper';
-import { styled } from '@mui/material/styles';
-import { Theme } from '@mui/material/styles';
-import { useTheme } from '@mui/material/styles';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableRow from '@mui/material/TableRow';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 import { Channel } from '../../../api/apiDataTypes';
+import Paper from '../../../compat/antd-mui/Paper';
+import { styled } from '../../../compat/antd-mui/styles';
+import { Theme } from '../../../compat/antd-mui/styles';
+import { useTheme } from '../../../compat/antd-mui/styles';
+import Table from '../../../compat/antd-mui/Table';
+import TableBody from '../../../compat/antd-mui/TableBody';
+import TableCell from '../../../compat/antd-mui/TableCell';
+import TableRow from '../../../compat/antd-mui/TableRow';
 import { cleanSemverVersion, makeColorsForVersions } from '../../../utils/helpers';
 
 const PREFIX = 'VersionProgressBar';
@@ -24,7 +24,7 @@ const BorderlessTableCell = styled(TableCell)(() => ({
   border: 'none',
 }));
 
-const StyledResponsiveContainer = styled(ResponsiveContainer)(({ theme }) => ({
+const StyledResponsiveContainer = styled(ResponsiveContainer)(({ theme }: { theme: any }) => ({
   [`& .${classes.chart}`]: {
     zIndex: theme.zIndex.drawer,
   },

@@ -95,7 +95,7 @@ export function CardHeader(props: CardHeaderProps) {
                   component={RouterLink}
                   to={props.cardMainLinkPath}
                   sx={{
-                    fontSize: '1.8rem',
+                    fontSize: 18,
                     fontWeight: 'bold',
                   }}
                   underline="hover"
@@ -107,7 +107,7 @@ export function CardHeader(props: CardHeaderProps) {
               <Typography
                 sx={{
                   color: '#474747',
-                  fontSize: '1.8rem',
+                  fontSize: 18,
                   fontWeight: 'bold',
                 }}
               >

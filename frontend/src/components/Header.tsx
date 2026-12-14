@@ -100,13 +100,11 @@ function Appbar(props: AppbarProps) {
             <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(config.logo) }} />
           </Box>
         ) : (
-          <Icon icon={projectLogo} height={45} />
+          <Icon icon={projectLogo} height={32} />
         )}
-        {config?.title && (
-          <Typography variant="h6" className={classes.title}>
-            {config.title}
-          </Typography>
-        )}
+        <Typography variant="h6" className={classes.title}>
+          {config?.title || 'Nebraska 更新管理'}
+        </Typography>
         <div style={{ flex: '1 0 0' }} />
         {instanceMode !== 'single' && (
           <Chip

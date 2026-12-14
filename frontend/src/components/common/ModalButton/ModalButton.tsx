@@ -1,3 +1,4 @@
+import { Button } from 'antd';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,6 +15,8 @@ interface ModalButtonProps {
   modalToOpen: string;
   data: { [key: string]: any };
   disabledReason?: string;
+  /** Optional text label; defaults to the compact add icon. */
+  label?: string;
 }
 
 function ModalButton(props: ModalButtonProps) {
@@ -53,7 +56,17 @@ function ModalButton(props: ModalButtonProps) {
 
   // @todo: verify whether aria-label should be more specific (in which
   // case it should be set from the caller).
-  const button = (
+  const button = props.label ? (
+    <Button
+      type="primary"
+      aria-label={props.label}
+      onClick={open}
+      data-testid="modal-button"
+      disabled={Boolean(props.disabledReason)}
+    >
+      {props.label}
+    </Button>
+  ) : (
     <IconButton
       size="small"
       aria-label={t('frequent|add_lower')}

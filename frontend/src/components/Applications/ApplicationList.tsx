@@ -135,6 +135,7 @@ export function ApplicationListPure(props: ApplicationListPureProps) {
           <ModalButton
             modalToOpen="AddApplicationModal"
             data={{ applications: applications }}
+            label={t('applications|add_application')}
             disabledReason={refusal}
           />,
         ]}

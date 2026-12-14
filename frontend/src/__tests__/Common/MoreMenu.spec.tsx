@@ -1,10 +1,10 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import MoreMenu from '../../components/common/MoreMenu';
 
 describe('More Menu', () => {
-  it('should render correct list of menu item', () => {
+  it('should render correct list of menu item', async () => {
     const minProps = {
       options: [
         {
@@ -17,7 +17,8 @@ describe('More Menu', () => {
         },
       ],
     };
-    const { getAllByTestId } = render(<MoreMenu options={minProps.options} />);
-    expect(getAllByTestId('more-menu-item')).toHaveLength(2);
+    const { getAllByTestId, getByTestId } = render(<MoreMenu options={minProps.options} />);
+    fireEvent.click(getByTestId('more-menu-open-button'));
+    await waitFor(() => expect(getAllByTestId('more-menu-item')).toHaveLength(2));
   });
 });

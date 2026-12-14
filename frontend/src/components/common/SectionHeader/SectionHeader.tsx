@@ -77,9 +77,15 @@ export default function SectionHeader(props: SectionHeaderProps) {
                     </Typography>
                   );
               })}
-            {title && <Typography color="textPrimary">{title}</Typography>}
           </StyledBreadcrumbs>
         </Grid>
+        {title && (
+          <Grid size={12}>
+            <Typography variant="h1" style={{ fontSize: 20, fontWeight: 600, marginTop: 4 }}>
+              {title}
+            </Typography>
+          </Grid>
+        )}
       </Grid>
     </>
   );

@@ -29,7 +29,9 @@ export default function ListHeader(props: { title: string; actions?: React.React
       {props.title && (
         <Grid>
           <Box p={0.5}>
-            <Typography variant="h1">{props.title}</Typography>
+            <Typography variant="h1" style={{ fontSize: 20, fontWeight: 600 }}>
+              {props.title}
+            </Typography>
           </Box>
         </Grid>
       )}

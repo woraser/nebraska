@@ -30,11 +30,11 @@ const lightTheme = createTheme({
   },
   palette: {
     background: {
-      default: '#FAFAFA',
+      default: '#f0f2f5',
     },
     primary: {
       contrastText: '#fff',
-      main: import.meta.env.VITE_PRIMARY_COLOR ? import.meta.env.VITE_PRIMARY_COLOR : '#2C98F0',
+      main: import.meta.env.VITE_PRIMARY_COLOR ? import.meta.env.VITE_PRIMARY_COLOR : '#1677ff',
     },
     success: {
       main: green['800'],
@@ -68,7 +68,7 @@ const lightTheme = createTheme({
     },
   },
   shape: {
-    borderRadius: 0,
+    borderRadius: 6,
   },
 });
 

@@ -1067,6 +1067,45 @@ paths:
                 $ref: "#/components/schemas/errorResponse"
         "500":
           description: Create package error response
+  /api/apps/{appIDorProductID}/packages/upload:
+    post:
+      description: upload a package file and calculate its basic metadata
+      operationId: uploadPackage
+      x-nebraska-node-role: admin
+      security:
+        - oidcBearerAuth: []
+        - oidcCookieAuth: []
+        - githubCookieAuth: []
+      parameters:
+        - in: path
+          name: appIDorProductID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        description: package file to upload
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/packageUpload"
+      responses:
+        "201":
+          description: Package file uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/packageUploadResponse"
+        "400":
+          description: Invalid upload request or missing package file
+        "403":
+          description: Not accepted on this node
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/errorResponse"
+        "500":
+          description: Upload package error response
   /api/apps/{appIDorProductID}/packages/{packageID}:
     get:
       description: get package given its packageID and appID
@@ -1680,6 +1719,48 @@ components:
           $ref: "#/components/schemas/extraFiles"
         labels:
           $ref: "#/components/schemas/packageLabels"
+
+    packageUpload:
+      type: object
+      required:
+        - file
+      properties:
+        file:
+          type: string
+          format: binary
+          description: Package payload to store
+        version:
+          type: string
+          description: Optional version to use when the filename does not contain one
+
+    packageUploadResponse:
+      type: object
+      required:
+        - filename
+        - size
+        - hash
+        - sha256
+        - url
+        - version
+      properties:
+        filename:
+          type: string
+          description: Stored filename
+        size:
+          type: string
+          description: Package size in bytes
+        hash:
+          type: string
+          description: SHA1 hash of the uploaded payload (base64)
+        sha256:
+          type: string
+          description: SHA256 hash of the uploaded payload (hex)
+        url:
+          type: string
+          description: Static base URL where uploaded package payloads can be downloaded
+        version:
+          type: string
+          description: Version calculated from the filename, or provided in the request
 
     updateInstanceConfig:
       type: object

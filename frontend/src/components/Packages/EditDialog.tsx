@@ -85,6 +85,9 @@ function EditDialog(props: EditDialogProps) {
   const { t } = useTranslation();
   const isCreation = Boolean(props.create);
   const [isAddingFiles, setIsAddingFiles] = React.useState(false);
+  const [uploadingPackage, setUploadingPackage] = React.useState(false);
+  const [uploadedPackageFilename, setUploadedPackageFilename] = React.useState('');
+  const [uploadError, setUploadError] = React.useState('');
   const [packageFloorChannels, setPackageFloorChannels] = React.useState<string[]>([]);
   const [floorReason, setFloorReason] = React.useState<string>('');
   const [loadingFloors, setLoadingFloors] = React.useState(false);
@@ -123,6 +126,9 @@ function EditDialog(props: EditDialogProps) {
       setInitialFloorChannels([]);
       setFloorReason('');
       setLoadingFloors(false);
+      setUploadingPackage(false);
+      setUploadedPackageFilename('');
+      setUploadError('');
     }
   }, [props.data.package?.id, props.data.appID, props.show, isCreation]);
 
@@ -149,6 +155,51 @@ function EditDialog(props: EditDialogProps) {
 
   function handleArchChange(event: SelectChangeEvent<number>) {
     setArch(event.target.value as number);
+  }
+
+  async function handlePackageFileSelected(
+    event: React.ChangeEvent<HTMLInputElement>,
+    values: PackageFormValues,
+    setValues: (values: PackageFormValues) => void
+  ) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file || !props.data.appID) {
+      return;
+    }
+
+    setUploadingPackage(true);
+    setUploadError('');
+    try {
+      const uploaded = await API.uploadPackage(props.data.appID, file, values.version || undefined);
+      const nextValues: PackageFormValues = {
+        ...values,
+        filename: uploaded.filename,
+        url: uploaded.url,
+        size: uploaded.size,
+        hash: uploaded.hash,
+        version: uploaded.version || values.version,
+      };
+      if (isFlatcarType(packageType) && uploaded.sha256) {
+        nextValues.flatcarHash = uploaded.sha256;
+      }
+      setValues(nextValues);
+      setUploadedPackageFilename(uploaded.filename);
+    } catch (err) {
+      console.error('Failed to upload package:', err);
+      let message = t('packages|upload_failed');
+      if (err instanceof Response) {
+        try {
+          const payload = (await err.json()) as { message?: string };
+          message = payload.message || message;
+        } catch {
+          // Keep the generic upload error if the response is not JSON.
+        }
+      }
+      setUploadError(message);
+    } finally {
+      setUploadingPackage(false);
+    }
   }
 
   function handleSubmit(values: PackageFormValues, actions: FormikHelpers<PackageFormValues>) {
@@ -296,6 +347,41 @@ function EditDialog(props: EditDialogProps) {
                   label: t('frequent|main'),
                   component: (
                     <>
+                      {isCreation && (
+                        <FormControl margin="dense" fullWidth>
+                          <input
+                            id="package-file-upload"
+                            type="file"
+                            style={{ display: 'none' }}
+                            onChange={event => {
+                              void handlePackageFileSelected(event, values, nextValues =>
+                                setValues(nextValues)
+                              );
+                            }}
+                          />
+                          <label htmlFor="package-file-upload">
+                            <Button
+                              component="span"
+                              variant="outlined"
+                              color="primary"
+                              disabled={uploadingPackage}
+                              aria-controls="package-file-upload"
+                            >
+                              {uploadingPackage
+                                ? t('packages|uploading_package')
+                                : t('packages|upload_package')}
+                            </Button>
+                          </label>
+                          {(uploadError || uploadedPackageFilename) && (
+                            <FormHelperText error={Boolean(uploadError)}>
+                              {uploadError ||
+                                t('packages|uploaded_package', {
+                                  filename: uploadedPackageFilename,
+                                })}
+                            </FormHelperText>
+                          )}
+                        </FormControl>
+                      )}
                       <Field
                         name="url"
                         component={TextField}
@@ -550,7 +636,11 @@ function EditDialog(props: EditDialogProps) {
           <Button onClick={handleClose} color="primary">
             {t('frequent|cancel')}
           </Button>
-          <Button type="submit" disabled={isSubmitting || isAddingFiles} color="primary">
+          <Button
+            type="submit"
+            disabled={isSubmitting || isAddingFiles || uploadingPackage}
+            color="primary"
+          >
             {isCreation ? t('frequent|add_lower') : t('frequent|save')}
           </Button>
         </DialogActions>

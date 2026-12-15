@@ -78,7 +78,7 @@ check-distributed-with-container: distributed-service-down
 	$(MAKE) distributed-service-down
 
 run: bin/nebraska
-	./bin/nebraska -auth-mode noop -debug
+	./bin/nebraska -auth-mode noop -debug -port=8001
 
 .PHONY: build
 build: run-generators bin/nebraska

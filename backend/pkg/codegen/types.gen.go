@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/flatcar/nebraska/backend/pkg/api/types"
+	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
 const (
@@ -359,6 +360,36 @@ type PackagePage struct {
 	TotalCount int       `json:"totalCount"`
 }
 
+// PackageUpload defines model for packageUpload.
+type PackageUpload struct {
+	// File Package payload to store
+	File openapi_types.File `json:"file"`
+
+	// Version Optional version to use when the filename does not contain one
+	Version *string `json:"version,omitempty"`
+}
+
+// PackageUploadResponse defines model for packageUploadResponse.
+type PackageUploadResponse struct {
+	// Filename Stored filename
+	Filename string `json:"filename"`
+
+	// Hash SHA1 hash of the uploaded payload (base64)
+	Hash string `json:"hash"`
+
+	// Sha256 SHA256 hash of the uploaded payload (hex)
+	Sha256 string `json:"sha256"`
+
+	// Size Package size in bytes
+	Size string `json:"size"`
+
+	// Url Static base URL where uploaded package payloads can be downloaded
+	Url string `json:"url"`
+
+	// Version Version calculated from the filename, or provided in the request
+	Version string `json:"version"`
+}
+
 // UpdateInstanceConfig defines model for updateInstanceConfig.
 type UpdateInstanceConfig struct {
 	Alias string `json:"alias"`
@@ -494,6 +525,9 @@ type UpdateGroupLocalOverridesJSONRequestBody = GroupLocalOverridesPatch
 
 // CreatePackageJSONRequestBody defines body for CreatePackage for application/json ContentType.
 type CreatePackageJSONRequestBody = PackageConfig
+
+// UploadPackageMultipartRequestBody defines body for UploadPackage for multipart/form-data ContentType.
+type UploadPackageMultipartRequestBody = PackageUpload
 
 // UpdatePackageJSONRequestBody defines body for UpdatePackage for application/json ContentType.
 type UpdatePackageJSONRequestBody = PackageConfig

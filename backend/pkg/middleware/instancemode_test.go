@@ -27,6 +27,7 @@ var adminOperations = []string{
 	"POST /api/apps/:appIDorProductID/channels",
 	"POST /api/apps/:appIDorProductID/groups",
 	"POST /api/apps/:appIDorProductID/packages",
+	"POST /api/apps/:appIDorProductID/packages/upload",
 	"PUT /api/apps/:appIDorProductID",
 	"PUT /api/apps/:appIDorProductID/channels/:channelID",
 	"PUT /api/apps/:appIDorProductID/groups/:groupID",

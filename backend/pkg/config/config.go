@@ -19,6 +19,7 @@ type Config struct {
 	EnableSyncer        bool         `koanf:"enable-syncer"`
 	HostFlatcarPackages bool         `koanf:"host-flatcar-packages"`
 	FlatcarPackagesPath string       `koanf:"flatcar-packages-path"`
+	PackageUploadPath   string       `koanf:"packages-upload-path"`
 	NebraskaURL         string       `koanf:"nebraska-url"`
 	SyncerPkgsURL       string       `koanf:"syncer-packages-url"`
 	HTTPLog             bool         `koanf:"http-log"`
@@ -158,6 +159,7 @@ func Parse() (*Config, error) {
 	f.Bool("enable-syncer", false, "Enable Flatcar packages syncer")
 	f.Bool("host-flatcar-packages", false, "Host Flatcar packages in Nebraska")
 	f.String("flatcar-packages-path", "", "Path where Flatcar packages files should be stored")
+	f.String("packages-upload-path", "data/packages", "Path where manually uploaded package files should be stored")
 	f.String("nebraska-url", "http://localhost:8000", "nebraska URL (http://host:port - required when hosting Flatcar packages in nebraska)")
 	f.String("syncer-packages-url", "", "use this URL instead of the original one for packages created by the syncer; any {{ARCH}} and {{VERSION}} in the URL will be replaced by the original package's architecture and version, respectively. If this option is not used but the 'host-flatcar-packages' one is, then the URL will be nebraska-url/flatcar/ .")
 	f.Bool("http-log", false, "Enable http requests logging")

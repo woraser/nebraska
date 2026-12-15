@@ -52,6 +52,8 @@ RUN apk add --no-cache ca-certificates tzdata
 
 WORKDIR /nebraska
 
+RUN mkdir -p /nebraska/data/packages && chown -R nobody:nobody /nebraska/data/packages
+
 COPY --from=backend-build /app/backend/bin/nebraska ./
 COPY --from=frontend-build /app/frontend/dist/ ./static/
 

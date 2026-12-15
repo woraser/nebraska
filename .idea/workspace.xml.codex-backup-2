@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="2042a2c2-aef0-4530-bc65-1ca945e3f376" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="GOROOT" url="file://$USER_HOME$/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.3.darwin-arm64" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.5532727278143057" />
+      <entry key="MS500" value="3.179859837487057" />
+      <entry key="S2" value="6.454310928501495" />
+      <entry key="S5" value="8.014050311414362" />
+      <entry key="S10" value="10.545183481177427" />
+      <entry key="S30" value="26.188785946322312" />
+      <entry key="S60" value="44.69295747336321" />
+      <entry key="M2" value="67.21086122522631" />
+      <entry key="M5" value="99.03443396061763" />
+      <entry key="M10" value="117.74760007496427" />
+      <entry key="M15" value="125.53898550301173" />
+      <entry key="M30" value="135.8978508250086" />
+      <entry key="H1" value="150.81903307707353" />
+      <entry key="H2" value="173.10355260412535" />
+      <entry key="H4" value="194.8498555011736" />
+      <entry key="D1" value="223.5573850009279" />
+      <entry key="W1" value="229.89435441571217" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.0445480726971779" />
+      <entry key="MS500" value="2.8460829563492136" />
+      <entry key="S2" value="6.334301092333158" />
+      <entry key="S5" value="7.9611581238634805" />
+      <entry key="S10" value="10.51683587454728" />
+      <entry key="S30" value="26.17634856555619" />
+      <entry key="S60" value="44.68490916272966" />
+      <entry key="M2" value="67.20555608452153" />
+      <entry key="M5" value="99.03148070079483" />
+      <entry key="M10" value="117.74586528624829" />
+      <entry key="M15" value="125.53775594536934" />
+      <entry key="M30" value="135.89717516966357" />
+      <entry key="H1" value="150.81861140530916" />
+      <entry key="H2" value="173.10326114310237" />
+      <entry key="H4" value="194.8496671797256" />
+      <entry key="D1" value="223.55734397557467" />
+      <entry key="W1" value="229.8943482492865" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NJAtwY7PZeWSmyJ2IZsBX9QXxU" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Go Build.go build github.com/flatcar/nebraska/backend/cmd/nebraska.executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build initdb/.executor&quot;: &quot;Run&quot;,
+    &quot;Go Build.go build nebraska/.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoLinterPluginOnboardingV2&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoLinterPluginStorageMigration&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoOptimizationToolWindowEnableInLayout.v333333&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.analysis.ui.options.defaults&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.application.removed.from.services&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.modules.go.list.on.any.changes.was.set&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/chenhui/yisten/nebraska&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  }
+}</component>
+  <component name="RunManager" selected="Go Build.go build github.com/flatcar/nebraska/backend/cmd/nebraska">
+    <configuration name="go build github.com/flatcar/nebraska/backend/cmd/nebraska" type="GoApplicationRunConfiguration" factoryName="Go Application" nameIsGenerated="true">
+      <working_directory value="$PROJECT_DIR$/backend" />
+      <parameters value="-auth-mode=noop -http-log -debug -port=8002 -http-static-dir=$PROJECT_DIR$/frontend/dist" />
+      <kind value="PACKAGE" />
+      <package value="github.com/flatcar/nebraska/backend/cmd/nebraska" />
+      <directory value="$PROJECT_DIR$" />
+      <auto_managed_config_id value="$PROJECT_DIR$/backend/cmd/nebraska" />
+      <method v="2" />
+    </configuration>
+    <configuration name="go build initdb/" type="GoApplicationRunConfiguration" factoryName="Go Application" nameIsGenerated="true">
+      <module name="backend" />
+      <working_directory value="$PROJECT_DIR$/backend" />
+      <kind value="PACKAGE" />
+      <package value="github.com/flatcar/nebraska/backend/cmd/initdb" />
+      <directory value="$PROJECT_DIR$" />
+      <auto_managed_config_id value="$PROJECT_DIR$/backend/cmd/initdb" />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Compound.Nebraska" />
+      <item itemvalue="Go Build.Backend" />
+      <item itemvalue="Go Build.go build initdb/" />
+      <item itemvalue="Go Build.go build github.com/flatcar/nebraska/backend/cmd/nebraska" />
+      <item itemvalue="npm.Frontend" />
+    </list>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-gosdk-63c95d513abe-57f1b89dcace-org.jetbrains.plugins.go.sharedIndexes.bundled-GO-263.7307.354" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-GO-263.7307.354" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="2042a2c2-aef0-4530-bc65-1ca945e3f376" name="Changes" comment="" />
+      <created>1796955014608</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796955014608</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VgoModernizerVersionTracker">
+    <upgrades>
+      <map>
+        <entry key="$PROJECT_DIR$/backend/go.mod">
+          <value>
+            <VersionUpgradeInfo>
+              <version>1.27</version>
+              <timestamp>1797230778774</timestamp>
+            </VersionUpgradeInfo>
+          </value>
+        </entry>
+      </map>
+    </upgrades>
+  </component>
+</project>

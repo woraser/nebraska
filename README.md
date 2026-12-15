@@ -34,6 +34,7 @@ To learn more about the Omaha protocol, please refer to the upstream docs [here]
 - Optimized for serving updates to Flatcar Container Linux;
 - Automatically fetch new Flatcar Container Linux updates;
 - Store and serve Flatcar Container Linux payloads (optional);
+- Upload application package payloads and serve them as static files;
 - Compatible with any applications that use the Omaha protocol;
 - Define groups, channels, and packages;
 - Control what updates are rolled out for which instance groups, as well as when and how they are updates;

@@ -146,12 +146,23 @@ func New(conf *config.Config, db *db.API, adminSvc *admin.Service, runtimeSvc *r
 		runtimehandler.New(runtimeSvc, conf),
 	)
 
+	// Uploaded packages must exist before API handlers are registered because
+	// they are served through the static route below.
+	if conf.PackageUploadPath == "" {
+		return nil, fmt.Errorf("invalid manually uploaded packages path")
+	}
+	if err := os.MkdirAll(conf.PackageUploadPath, 0755); err != nil {
+		return nil, fmt.Errorf("cannot create manually uploaded packages path: %w", err)
+	}
+
 	// Register API handlers first
 	codegen.RegisterHandlers(e, handlers)
 
 	if conf.HostFlatcarPackages && conf.FlatcarPackagesPath != "" {
 		e.Static("/flatcar/", conf.FlatcarPackagesPath)
 	}
+
+	e.Static("/packages/", conf.PackageUploadPath)
 
 	if _, err := os.Stat(path.Join(conf.HTTPStaticDir, "index.html")); err != nil {
 		l.Warn().Err(err).Str("http-static-dir", conf.HTTPStaticDir).Msg("no index.html in the static dir, the web UI will not load")

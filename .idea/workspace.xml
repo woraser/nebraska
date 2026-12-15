@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="2042a2c2-aef0-4530-bc65-1ca945e3f376" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.codegraph/codegraph.db" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/go.imports.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/runConfigurations/Backend.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/runConfigurations/Frontend.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/runConfigurations/Nebraska.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml.codex-backup" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml.codex-backup-2" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/backend.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/pkg/handler/admin/upload.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/pkg/handler/admin/upload_test.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/frontend.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/projectFilesBackup/backend/backend.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/projectFilesBackup1/backend/backend.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/backend/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/backend/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/api/spec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/api/spec.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pkg/codegen/client.gen.go" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pkg/codegen/client.gen.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pkg/codegen/server.gen.go" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pkg/codegen/server.gen.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pkg/codegen/spec.gen.go" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pkg/codegen/spec.gen.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pkg/codegen/types.gen.go" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pkg/codegen/types.gen.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pkg/config/config.go" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pkg/config/config.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pkg/middleware/auth.go" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pkg/middleware/auth.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pkg/middleware/instancemode_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pkg/middleware/instancemode_test.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pkg/server/server.go" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pkg/server/server.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/__tests__/Packages/EditDialog.spec.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/__tests__/Packages/EditDialog.spec.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/api/API.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/API.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/api/apiDataTypes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api/apiDataTypes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/components/Packages/EditDialog.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/Packages/EditDialog.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/i18n/locales/en/packages.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/i18n/locales/en/packages.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/vite.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/vite.config.ts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="GOROOT" url="file://$USER_HOME$/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.3.darwin-arm64" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.474065876106628" />
+      <entry key="MS500" value="4.006591483408718" />
+      <entry key="S2" value="9.362034842178954" />
+      <entry key="S5" value="11.827838432373888" />
+      <entry key="S10" value="12.851783198071834" />
+      <entry key="S30" value="13.602447022700504" />
+      <entry key="S60" value="13.799327017268416" />
+      <entry key="M2" value="13.94848974093547" />
+      <entry key="M5" value="19.731346849605895" />
+      <entry key="M10" value="43.46520540787126" />
+      <entry key="M15" value="65.09549851846019" />
+      <entry key="M30" value="103.8669984734589" />
+      <entry key="H1" value="140.56830440804364" />
+      <entry key="H2" value="176.8208768887986" />
+      <entry key="H4" value="207.58623892025878" />
+      <entry key="D1" value="246.16838489532395" />
+      <entry key="W1" value="254.54230825885605" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.3660262007950497" />
+      <entry key="MS500" value="3.957589527026366" />
+      <entry key="S2" value="9.337068610968755" />
+      <entry key="S5" value="11.81543097779521" />
+      <entry key="S10" value="12.845073709854644" />
+      <entry key="S30" value="13.600086673441831" />
+      <entry key="S60" value="13.798130582517917" />
+      <entry key="M2" value="13.947882664953035" />
+      <entry key="M5" value="19.73090427973645" />
+      <entry key="M10" value="43.464587590206904" />
+      <entry key="M15" value="65.09484934258631" />
+      <entry key="M30" value="103.86645644171944" />
+      <entry key="H1" value="140.5678980072991" />
+      <entry key="H2" value="176.82057715739867" />
+      <entry key="H4" value="207.5860398306964" />
+      <entry key="D1" value="246.16834047549403" />
+      <entry key="W1" value="254.5423015530959" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NJAtwY7PZeWSmyJ2IZsBX9QXxU" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Go Build.Backend.executor": "Run",
+    "Go Build.go build github.com/flatcar/nebraska/backend/cmd/nebraska.executor": "Run",
+    "Go Build.go build initdb/.executor": "Run",
+    "Go Build.go build nebraska/.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.GoLinterPluginOnboardingV2": "true",
+    "RunOnceActivity.GoLinterPluginStorageMigration": "true",
+    "RunOnceActivity.GoOptimizationToolWindowEnableInLayout.v333333": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.go.analysis.ui.options.defaults": "true",
+    "RunOnceActivity.go.application.removed.from.services": "true",
+    "RunOnceActivity.go.formatter.settings.were.checked": "true",
+    "RunOnceActivity.go.modules.go.list.on.any.changes.was.set": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "master",
+    "go.sdk.automatically.set": "true",
+    "last_opened_file_path": "/Users/chenhui/yisten/nebraska",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="RunManager" selected="Go Build.Backend">
+    <list>
+      <item itemvalue="Compound.Nebraska" />
+      <item itemvalue="Go Build.Backend" />
+      <item itemvalue="npm.Frontend" />
+    </list>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-gosdk-63c95d513abe-57f1b89dcace-org.jetbrains.plugins.go.sharedIndexes.bundled-GO-263.7307.354" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-GO-263.7307.354" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="2042a2c2-aef0-4530-bc65-1ca945e3f376" name="Changes" comment="" />
+      <created>1796955014608</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796955014608</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VgoModernizerVersionTracker">
+    <upgrades>
+      <map>
+        <entry key="$PROJECT_DIR$/backend/go.mod">
+          <value>
+            <VersionUpgradeInfo>
+              <version>1.27</version>
+              <timestamp>1797230778774</timestamp>
+            </VersionUpgradeInfo>
+          </value>
+        </entry>
+      </map>
+    </upgrades>
+  </component>
+</project>

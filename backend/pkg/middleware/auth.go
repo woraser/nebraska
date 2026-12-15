@@ -9,7 +9,7 @@ import (
 	"github.com/flatcar/nebraska/backend/pkg/auth"
 )
 
-var commonPaths = []string{"/health", "/config", "/v1/update", "/flatcar/*", "/assets/*"}
+var commonPaths = []string{"/health", "/config", "/v1/update", "/flatcar/*", "/packages/*", "/assets/*"}
 
 func MatchesOneOfPatterns(path string, patterns ...string) bool {
 	for _, pattern := range patterns {

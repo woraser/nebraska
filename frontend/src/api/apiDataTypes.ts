@@ -71,6 +71,15 @@ export interface Package {
   floor_reason?: string | null;
 }
 
+export interface PackageUploadResponse {
+  filename: string;
+  size: string;
+  hash: string;
+  sha256: string;
+  url: string;
+  version: string;
+}
+
 export interface FlatcarAction {
   id?: string;
   event?: string;

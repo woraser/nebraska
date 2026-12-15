@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Backend" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="backend" />
+    <working_directory value="$PROJECT_DIR$/backend" />
+    <envs>
+      <env name="NEBRASKA_DB_URL" value="postgres://postgres:your_password@127.0.0.1:5432/nebraska?sslmode=disable&amp;connect_timeout=10" />
+    </envs>
+    <parameters value="-auth-mode=noop -debug -port=8001" />
+    <kind value="PACKAGE" />
+    <package value="github.com/flatcar/nebraska/backend/cmd/nebraska" />
+    <directory value="$PROJECT_DIR$/backend" />
+    <method v="2" />
+  </configuration>
+</component>
